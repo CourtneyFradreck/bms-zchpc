@@ -1,6 +1,6 @@
 # Security Policy
 
-LQGovernance handles board-governance data — minutes, resolutions, votes, and confidential documents.
+The ZCHPC Board Management Portal handles board-governance data — minutes, resolutions, votes, and confidential documents.
 This document explains how to report a vulnerability, what the platform actually does to protect
 data, **against which attacker each protection holds**, and where the current limitations are. It was
 rewritten from a fresh read of the code after each hardening pass; if you find a claim here the code

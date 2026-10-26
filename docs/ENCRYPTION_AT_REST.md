@@ -1,6 +1,6 @@
 # Application-level encryption at rest — execution plan
 
-**Status: NOT IMPLEMENTED.** OpenBoard today relies on operator-provided full-disk
+**Status: NOT IMPLEMENTED.** The ZCHPC Board Management Portal today relies on operator-provided full-disk
 encryption only. This document is a complete, self-contained plan to add
 application-level envelope encryption for confidential content. Hand it to a
 capable coding agent (e.g. Claude Code) or follow it by hand. Do the phases in

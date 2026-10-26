@@ -1,7 +1,7 @@
-# Contributing to LQGovernance
+# Contributing to the ZCHPC Board Management Portal
 
-Thanks for your interest. LQGovernance was built by a governance professional to solve
-real board-secretariat problems, and contributions from people who work in board
+This portal adapts an open-source platform built to solve real board-secretariat
+problems. Contributions from people who work in board
 administration, legal, compliance, or corporate-secretarial roles are especially welcome —
 domain feedback is as valuable as code.
 

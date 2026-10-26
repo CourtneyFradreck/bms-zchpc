@@ -1,4 +1,9 @@
-# LQGovernance — Board Management Portal
+# ZCHPC — Board Management Portal
+
+Board management for the **Zimbabwe Center for Higher Performance Computing**.
+Official website: [zchpc.ac.zw](https://zchpc.ac.zw/). The portal uses ZCHPC's official logo,
+blue (`#1457E6`), orange (`#F78326`), and navy (`#03123E`). Asset sources and reuse notes
+are recorded in [docs/BRANDING.md](docs/BRANDING.md).
 
 A **self-hosted platform for running a board's governance**: circulation and meeting votes with real
 quorum rules, minutes with cryptographic signatures, tasks with evidence, documents with per-member
@@ -117,8 +122,8 @@ the platform is fully usable with the AI off.
 Prerequisites: **Docker** (Desktop or Engine, both include Compose) and **Git**.
 
 ```bash
-git clone https://github.com/LegalQuants/LQGovernance-OpenBoard.git
-cd LQGovernance-OpenBoard
+git clone <your-zchpc-repository-url> bms-zchpc
+cd bms-zchpc
 cp .env.example .env
 ```
 
@@ -142,7 +147,7 @@ Open **http://localhost:3000**. First boot prints a one-time admin password to t
 docker compose logs app | grep "One-time password"
 ```
 
-Sign in as **`admin@openboard.local`** (override with `ADMIN_EMAIL`) and set a new password. Also
+Sign in as **`admin@zchpc.ac.zw`** (override with `ADMIN_EMAIL`) and set a new password. Also
 grab the **server signing key fingerprint** from the log and record it somewhere outside the system.
 
 > Ports taken? Set `APP_PORT` / `DB_PORT` in `.env`. Want demo data? `DEMO_MODE=true` +
