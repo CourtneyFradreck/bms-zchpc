@@ -127,7 +127,7 @@ export async function seedDemoData() {
       boardId: m.board.id,
       title: m.title,
       date: m.date,
-      location: "Meridian Tower, Abu Dhabi",
+      location: "ZCHPC, Harare, Zimbabwe",
       status: m.status,
     }).returning();
     meetings.push(meeting);
@@ -456,7 +456,7 @@ export async function seedDemoData() {
 
   for (const md of minutesDef) {
     const meeting = meetings[md.meetingIdx];
-    const content = `<h2>Minutes — ${meeting.title}</h2><p>Meeting held on ${meeting.date?.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} at Meridian Tower, Abu Dhabi.</p><p>The chairperson called the meeting to order and confirmed quorum was present. The agenda was adopted without amendments.</p><p>Key discussion points were reviewed and resolutions were put to vote as documented in the agenda.</p><p>There being no further business, the meeting was adjourned.</p>`;
+    const content = `<h2>Minutes — ${meeting.title}</h2><p>Meeting held on ${meeting.date?.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} at ZCHPC, Harare, Zimbabwe.</p><p>The chairperson called the meeting to order and confirmed quorum was present. The agenda was adopted without amendments.</p><p>Key discussion points were reviewed and resolutions were put to vote as documented in the agenda.</p><p>There being no further business, the meeting was adjourned.</p>`;
     const [min] = await db.insert(minutesTable).values({
       meetingId: meeting.id,
       content,

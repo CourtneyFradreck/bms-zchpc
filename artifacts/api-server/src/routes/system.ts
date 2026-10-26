@@ -1,6 +1,7 @@
 import { Router } from "express";
 import path from "path";
 import fs from "fs";
+import { organizationDisplayName } from "../lib/brand";
 import {
   db,
   minutesSignaturesTable,
@@ -39,11 +40,11 @@ import { logger } from "../lib/logger";
 
 const router = Router();
 
-// Identity for the UI — replaces hardcoded "Meridian Energy Group" / version strings.
+// Identity for the UI, including compatibility with existing installation defaults.
 router.get("/organization", requireAuth, async (_req, res): Promise<void> => {
   const [org] = await db.select().from(organizationsTable).limit(1);
   res.json({
-    name: org?.name || "LQGovernance — Board Management Portal",
+    name: organizationDisplayName(org?.name || process.env.ORG_NAME),
     version: process.env.APP_VERSION || "3.0.0",
   });
 });
@@ -83,7 +84,7 @@ router.get("/system/export", requireAuth, requireAdmin, requireFreshMfa, async (
   };
 
   await audit(req, "data_exported", undefined, undefined, { by: req.user?.email });
-  const filename = `lqgovernance-board-export-${new Date().toISOString().slice(0, 10)}.json`;
+  const filename = `zchpc-board-export-${new Date().toISOString().slice(0, 10)}.json`;
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
   res.send(JSON.stringify(bundle, null, 2));

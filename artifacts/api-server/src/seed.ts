@@ -30,6 +30,7 @@ import {
 import { eq, inArray, sql } from "drizzle-orm";
 import { logger } from "./lib/logger";
 import { seedDemoData } from "./seedDemoData";
+import { organizationDisplayName } from "./lib/brand";
 
 const PASSWORD = process.env.SEED_PASSWORD;
 
@@ -142,7 +143,7 @@ export async function seed() {
 
   await clearAll();
 
-  const [org] = await db.insert(organizationsTable).values({ name: "Meridian Energy Group" }).returning();
+  const [org] = await db.insert(organizationsTable).values({ name: organizationDisplayName(process.env.ORG_NAME) }).returning();
   const hash = await bcrypt.hash(PASSWORD, 10);
 
   const allPeople: (typeof peopleTable.$inferSelect)[] = [];
@@ -249,8 +250,8 @@ async function bootstrapAdminIfEmpty() {
   const existing = await db.select({ id: peopleTable.id }).from(peopleTable).limit(1);
   if (existing.length > 0) return;
 
-  const orgName = process.env.ORG_NAME || "My Organization";
-  const adminEmail = process.env.ADMIN_EMAIL || "admin@openboard.local";
+  const orgName = organizationDisplayName(process.env.ORG_NAME);
+  const adminEmail = process.env.ADMIN_EMAIL || "admin@zchpc.ac.zw";
   const oneTimePassword = crypto.randomBytes(12).toString("base64url");
   const passwordHash = await bcrypt.hash(oneTimePassword, 10);
 

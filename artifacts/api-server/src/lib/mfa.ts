@@ -3,6 +3,7 @@ import { generateSecret, generateURI, verifySync } from "otplib";
 import { db, mfaCredentialsTable, mfaRecoveryCodesTable, boardMembershipsTable, peopleTable } from "@workspace/db";
 import { and, eq, isNotNull, isNull } from "drizzle-orm";
 import type { DbClient } from "./numbering";
+import { ORGANIZATION_NAME, organizationDisplayName } from "./brand";
 
 /**
  * P0.2 — TOTP second factor (F7), designed passkey-ready.
@@ -33,7 +34,8 @@ export function generateTotpSecret(): string {
 
 /** The otpauth:// URI a client renders as a QR code. The secret never leaves this response. */
 export function totpUri(email: string, secret: string): string {
-  const issuer = process.env.ORG_NAME || "LQGovernance";
+  const organization = organizationDisplayName(process.env.ORG_NAME);
+  const issuer = organization === ORGANIZATION_NAME ? "ZCHPC" : organization;
   return generateURI({ strategy: "totp", issuer, label: email, secret });
 }
 

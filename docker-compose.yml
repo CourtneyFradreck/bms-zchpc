@@ -1,4 +1,4 @@
-# LQGovernance — turnkey deployment.
+# ZCHPC — turnkey deployment.
 #
 #   Local (http on a port):
 #     cp .env.example .env   # set SESSION_SECRET (openssl rand -hex 32)
@@ -50,8 +50,8 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env  (openssl rand -hex 32)}
       ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@openboard.local}
-      ORG_NAME: ${ORG_NAME:-My Organization}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@zchpc.ac.zw}
+      ORG_NAME: ${ORG_NAME:-Zimbabwe Center for Higher Performance Computing}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       AI_INTEGRATIONS_ANTHROPIC_API_KEY: ${AI_INTEGRATIONS_ANTHROPIC_API_KEY:-}
       AI_PROVIDER: ${AI_PROVIDER:-}

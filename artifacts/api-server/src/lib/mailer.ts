@@ -1,6 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import { db, organizationsTable } from "@workspace/db";
 import { logger } from "./logger";
+import { organizationDisplayName } from "./brand";
 
 /**
  * Outbound email — strictly additive delivery for the password-reset flow.
@@ -58,11 +59,11 @@ export function logMailerStatus(): void {
 async function getOrgName(): Promise<string> {
   try {
     const [org] = await db.select().from(organizationsTable).limit(1);
-    if (org?.name) return org.name;
+    if (org?.name) return organizationDisplayName(org.name);
   } catch {
     // DB unavailable — fall through to env
   }
-  return process.env.ORG_NAME || "your organization";
+  return organizationDisplayName(process.env.ORG_NAME);
 }
 
 function resetLink(token: string): string {
