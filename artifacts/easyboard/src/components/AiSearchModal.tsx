@@ -64,32 +64,32 @@ export function AiSearchModal({ onClose }: AiSearchModalProps) {
       data-testid="modal-ai-search"
     >
       <div ref={dialogRef} className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
-        <form onSubmit={handleSearch} className="flex items-center gap-3 p-4 border-b border-[#e5e5e7]">
-          <Search size={18} className="text-[#86868b] flex-shrink-0" />
+        <form onSubmit={handleSearch} className="flex items-center gap-3 p-4 border-b border-[#e4e8f0]">
+          <Search size={18} className="text-[#667085] flex-shrink-0" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="What was decided about the Q3 budget?"
-            className="flex-1 text-base text-[#1d1d1f] placeholder-[#86868b] focus:outline-none"
+            className="flex-1 text-base text-[#03123e] placeholder-[#667085] focus:outline-none"
             data-testid="input-ai-search"
           />
           {searchMutation.isPending ? (
-            <Loader2 size={18} className="text-[#0071e3] animate-spin" />
+            <Loader2 size={18} className="text-[#1457e6] animate-spin" />
           ) : (
-            <button type="submit" aria-label="Search" className="text-[#0071e3] hover:text-[#0077ed] transition-colors" data-testid="button-submit-search">
+            <button type="submit" aria-label="Search" className="text-[#1457e6] hover:text-[#1046b8] transition-colors" data-testid="button-submit-search">
               <Search size={18} />
             </button>
           )}
-          <button type="button" aria-label="Close" onClick={onClose} className="text-[#86868b] hover:text-[#1d1d1f] transition-colors">
+          <button type="button" aria-label="Close" onClick={onClose} className="text-[#667085] hover:text-[#03123e] transition-colors">
             <X size={18} />
           </button>
         </form>
 
         <div className="p-6 max-h-[60vh] overflow-y-auto">
           {!searchMutation.data && !searchMutation.isPending && (
-            <div className="text-center py-12 text-[#86868b]">
-              <div className="w-16 h-16 bg-[#0071e3]/10 text-[#0071e3] rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="text-center py-12 text-[#667085]">
+              <div className="w-16 h-16 bg-[#1457e6]/10 text-[#1457e6] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Bot size={32} />
               </div>
               <p className="text-sm">I can search across all board materials, minutes, and decisions.</p>
@@ -97,8 +97,8 @@ export function AiSearchModal({ onClose }: AiSearchModalProps) {
           )}
 
           {searchMutation.isPending && (
-            <div className="flex flex-col items-center justify-center py-12 text-[#86868b]">
-              <Loader2 size={32} className="animate-spin text-[#0071e3] mb-4" />
+            <div className="flex flex-col items-center justify-center py-12 text-[#667085]">
+              <Loader2 size={32} className="animate-spin text-[#1457e6] mb-4" />
               <p className="text-sm">Searching the archives...</p>
             </div>
           )}
@@ -111,20 +111,20 @@ export function AiSearchModal({ onClose }: AiSearchModalProps) {
 
           {searchMutation.data && (
             <div className="space-y-6">
-              <div className="prose prose-sm max-w-none text-[#1d1d1f]">
+              <div className="prose prose-sm max-w-none text-[#03123e]">
                 {(searchMutation.data as any).answer}
               </div>
 
               {(searchMutation.data as any).sources?.length > 0 && (
-                <div className="pt-4 border-t border-[#e5e5e7]">
-                  <div className="text-xs font-medium text-[#86868b] uppercase tracking-wide mb-3">Sources</div>
+                <div className="pt-4 border-t border-[#e4e8f0]">
+                  <div className="text-xs font-medium text-[#667085] uppercase tracking-wide mb-3">Sources</div>
                   <div className="flex flex-wrap gap-2">
                     {((searchMutation.data as any).sources as any[]).map((source: any, i: number) => {
                       const href = entityHref(source.entityType, source.entityId, user?.role);
                       // No accessible detail route for this role → plain text, never a dead "#".
                       if (!href) {
                         return (
-                          <span key={i} className="inline-flex items-center px-3 py-1.5 bg-[#f5f5f7] rounded-lg text-sm font-medium text-[#86868b]"
+                          <span key={i} className="inline-flex items-center px-3 py-1.5 bg-[#f5f7fc] rounded-lg text-sm font-medium text-[#667085]"
                             data-testid={`source-text-${source.entityId}`}>
                             {source.title}
                           </span>
@@ -132,7 +132,7 @@ export function AiSearchModal({ onClose }: AiSearchModalProps) {
                       }
                       return (
                         <Link key={i} href={href} onClick={onClose}
-                          className="inline-flex items-center px-3 py-1.5 bg-[#f5f5f7] hover:bg-[#ebebed] rounded-lg text-sm font-medium text-[#1d1d1f] transition-colors"
+                          className="inline-flex items-center px-3 py-1.5 bg-[#f5f7fc] hover:bg-[#eaf0fb] rounded-lg text-sm font-medium text-[#03123e] transition-colors"
                           data-testid={`source-link-${source.entityId}`}>
                           {source.title}
                         </Link>

@@ -57,55 +57,55 @@ export default function MinutesSigning() {
   };
 
   if (isLoading) return (
-    <div className="min-h-screen bg-[#f5f5f7]">
+    <div className="min-h-screen bg-[#f5f7fc]">
       <TopNav />
-      <div className="pt-20 flex items-center justify-center py-16 text-[#86868b] text-sm">Loading...</div>
+      <div className="pt-20 flex items-center justify-center py-16 text-[#667085] text-sm">Loading...</div>
     </div>
   );
 
   const sigRef = justSigned?.ref || myExistingSig?.signature || myExistingSig?.contentSha256;
 
   return (
-    <div className="min-h-screen bg-[#f5f5f7]">
+    <div className="min-h-screen bg-[#f5f7fc]">
       <TopNav />
       <main className="pt-20 px-8 pb-8 max-w-2xl mx-auto space-y-6">
         <button onClick={() => setLocation(`/board/minutes/${id}`)}
-          className="flex items-center gap-2 text-sm text-[#86868b] hover:text-[#1d1d1f] transition-colors">
+          className="flex items-center gap-2 text-sm text-[#667085] hover:text-[#03123e] transition-colors">
           <ArrowLeft size={14} /> Back to minutes
         </button>
 
         <div>
-          <h1 className="text-2xl font-semibold text-[#1d1d1f]">Sign Minutes</h1>
-          <div className="text-sm text-[#86868b] mt-1">{m?.meetingTitle || 'Board Minutes'}</div>
+          <h1 className="text-2xl font-semibold text-[#03123e]">Sign Minutes</h1>
+          <div className="text-sm text-[#667085] mt-1">{m?.meetingTitle || 'Board Minutes'}</div>
         </div>
 
         {/* Minutes content (read-only, scrollable) */}
-        <div className="bg-white rounded-2xl border border-[#e5e5e7] p-8 max-h-96 overflow-y-auto">
+        <div className="bg-white rounded-2xl border border-[#e4e8f0] p-8 max-h-96 overflow-y-auto">
           <div
-            className="prose prose-sm max-w-none text-[#1d1d1f]"
+            className="prose prose-sm max-w-none text-[#03123e]"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(m?.content || '') }}
           />
         </div>
 
         {/* Existing signatures */}
         {m?.signatures?.length > 0 && (
-          <div className="bg-white rounded-2xl border border-[#e5e5e7] p-6">
-            <div className="text-xs font-medium text-[#86868b] uppercase tracking-wide mb-4">Signatures</div>
+          <div className="bg-white rounded-2xl border border-[#e4e8f0] p-6">
+            <div className="text-xs font-medium text-[#667085] uppercase tracking-wide mb-4">Signatures</div>
             <div className="space-y-4">
               {m.signatures.map((sig: any) => (
                 <div key={sig.id} className="flex items-start gap-3" data-testid={`existing-sig-${sig.id}`}>
                   <CheckCircle size={16} className="text-[#34c759] mt-1 flex-shrink-0" />
                   <div>
                     <div
-                      className="text-2xl font-signature text-[#1d1d1f] leading-tight"
+                      className="text-2xl font-signature text-[#03123e] leading-tight"
                       style={{ fontFamily: "'Dancing Script', cursive" }}
                     >
                       {sig.person?.name || 'Unknown'}
                     </div>
-                    <div className="text-xs text-[#86868b] font-mono mt-0.5">
+                    <div className="text-xs text-[#667085] font-mono mt-0.5">
                       {sig.signature ? `${sig.algorithm || 'Ed25519'}: ${sig.signature.slice(0, 20)}…` : 'legacy signature (unverifiable)'}
                     </div>
-                    <div className="text-xs text-[#86868b]">{new Date(sig.signedAt).toLocaleString()}</div>
+                    <div className="text-xs text-[#667085]">{new Date(sig.signedAt).toLocaleString()}</div>
                   </div>
                 </div>
               ))}
@@ -114,18 +114,18 @@ export default function MinutesSigning() {
         )}
 
         {/* My signature or sign button */}
-        <div className="bg-white rounded-2xl border border-[#e5e5e7] p-6">
+        <div className="bg-white rounded-2xl border border-[#e4e8f0] p-6">
           {hasSigned ? (
             <div className="space-y-3" data-testid="signature-block">
-              <div className="text-xs font-medium text-[#86868b] uppercase tracking-wide">Your Signature</div>
+              <div className="text-xs font-medium text-[#667085] uppercase tracking-wide">Your Signature</div>
               <div
-                className="signature-appear text-3xl text-[#1d1d1f] leading-tight py-2"
+                className="signature-appear text-3xl text-[#03123e] leading-tight py-2"
                 style={{ fontFamily: "'Dancing Script', cursive" }}
                 data-testid="signature-text"
               >
                 {user?.name}
               </div>
-              <div className="text-xs text-[#86868b] font-mono break-all">
+              <div className="text-xs text-[#667085] font-mono break-all">
                 {sigRef ? `${sigRef.slice(0, 32)}…` : ''}
               </div>
               <div className="text-xs text-[#34c759] flex items-center gap-1">
@@ -135,11 +135,11 @@ export default function MinutesSigning() {
           ) : (
             <div className="space-y-4">
               <div>
-                <div className="text-sm font-medium text-[#1d1d1f]">Your Signature</div>
-                <div className="text-xs text-[#86868b] mt-0.5">By signing, you confirm these minutes are accurate. Your personal Ed25519 key signs them — enter your signing passphrase to unlock it.</div>
+                <div className="text-sm font-medium text-[#03123e]">Your Signature</div>
+                <div className="text-xs text-[#667085] mt-0.5">By signing, you confirm these minutes are accurate. Your personal Ed25519 key signs them — enter your signing passphrase to unlock it.</div>
               </div>
               <div
-                className="text-3xl text-[#86868b] py-2 leading-tight border-b border-[#e5e5e7]"
+                className="text-3xl text-[#667085] py-2 leading-tight border-b border-[#e4e8f0]"
                 style={{ fontFamily: "'Dancing Script', cursive" }}
               >
                 {user?.name}
@@ -150,14 +150,14 @@ export default function MinutesSigning() {
                 onChange={(e) => setPassphrase(e.target.value)}
                 placeholder="Signing passphrase"
                 autoComplete="off"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#e5e5e7] text-sm focus:outline-none focus:border-[#0071e3]"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#e4e8f0] text-sm focus:outline-none focus:border-[#1457e6]"
                 data-testid="input-passphrase"
                 onKeyDown={(e) => { if (e.key === 'Enter' && passphrase && !signMinutes.isPending) handleSign(); }}
               />
               <button
                 onClick={handleSign}
                 disabled={signMinutes.isPending || !passphrase}
-                className="flex items-center gap-2 px-6 py-3 bg-[#0071e3] text-white rounded-xl text-sm font-medium hover:bg-[#0077ed] transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 px-6 py-3 bg-[#1457e6] text-white rounded-xl text-sm font-medium hover:bg-[#1046b8] transition-colors disabled:opacity-50"
                 data-testid="button-sign"
               >
                 <PenLine size={16} />

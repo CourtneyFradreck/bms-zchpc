@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const roleHome: Record<string, string> = {
   admin: "/secretary",
@@ -76,16 +77,14 @@ export default function ChangePassword() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#f5f5f7] p-4">
+    <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#f5f7fc] p-4">
       <Card className="w-full max-w-md border-0 shadow-lg rounded-[16px] overflow-hidden bg-white">
         <CardHeader className="text-center pb-6 pt-10">
-          <div className="mx-auto w-12 h-12 bg-[#0071e3] text-white rounded-xl flex items-center justify-center text-xl font-bold mb-6">
-            ✦
-          </div>
-          <CardTitle className="text-2xl font-semibold text-[#1d1d1f]">
+          <BrandLogo className="mx-auto w-36 h-24 mb-4" />
+          <CardTitle className="text-2xl font-semibold text-[#03123e]">
             {forced ? "Set your password" : "Change password"}
           </CardTitle>
-          <CardDescription className="text-[#86868b] mt-2">
+          <CardDescription className="text-[#667085] mt-2">
             {forced
               ? "You're using a one-time password. Choose a new one to continue."
               : "Choose a new password for your account."}
@@ -99,11 +98,11 @@ export default function ChangePassword() {
                 name="currentPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#1d1d1f] font-medium">
+                    <FormLabel className="text-[#03123e] font-medium">
                       {forced ? "One-time password" : "Current password"}
                     </FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} className="h-12 rounded-xl bg-[#f5f5f7] border-0 focus-visible:ring-[#0071e3]" data-testid="input-current-password" />
+                      <Input type="password" placeholder="••••••••" {...field} className="h-12 rounded-xl bg-[#f5f7fc] border-0 focus-visible:ring-[#1457e6]" data-testid="input-current-password" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -114,9 +113,9 @@ export default function ChangePassword() {
                 name="newPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#1d1d1f] font-medium">New password</FormLabel>
+                    <FormLabel className="text-[#03123e] font-medium">New password</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="At least 12 characters" {...field} className="h-12 rounded-xl bg-[#f5f5f7] border-0 focus-visible:ring-[#0071e3]" data-testid="input-new-password" />
+                      <Input type="password" placeholder="At least 12 characters" {...field} className="h-12 rounded-xl bg-[#f5f7fc] border-0 focus-visible:ring-[#1457e6]" data-testid="input-new-password" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -127,15 +126,15 @@ export default function ChangePassword() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#1d1d1f] font-medium">Confirm new password</FormLabel>
+                    <FormLabel className="text-[#03123e] font-medium">Confirm new password</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="Re-enter your new password" {...field} className="h-12 rounded-xl bg-[#f5f5f7] border-0 focus-visible:ring-[#0071e3]" data-testid="input-confirm-password" />
+                      <Input type="password" placeholder="Re-enter your new password" {...field} className="h-12 rounded-xl bg-[#f5f7fc] border-0 focus-visible:ring-[#1457e6]" data-testid="input-confirm-password" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full h-12 rounded-xl bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-base mt-2" disabled={submitting} data-testid="button-submit">
+              <Button type="submit" className="w-full h-12 rounded-xl bg-[#1457e6] hover:bg-[#1046b8] text-white font-medium text-base mt-2" disabled={submitting} data-testid="button-submit">
                 {submitting ? "Saving..." : "Update password"}
               </Button>
             </form>
@@ -146,7 +145,7 @@ export default function ChangePassword() {
             <button
               type="button"
               onClick={() => setLocation(roleHome[user?.role ?? ""] || "/")}
-              className="text-sm text-[#86868b] hover:text-[#1d1d1f]"
+              className="text-sm text-[#667085] hover:text-[#03123e]"
               data-testid="button-cancel"
             >
               Cancel

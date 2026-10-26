@@ -14,16 +14,16 @@ const API_BASE = "";
 
 const ROLE_LABELS: Record<string, { label: string; color: string }> = {
   admin: { label: "Secretary", color: "#5856d6" },
-  member: { label: "Board Member", color: "#0071e3" },
-  management: { label: "Management", color: "#ff9500" },
+  member: { label: "Board Member", color: "#1457e6" },
+  management: { label: "Management", color: "#f78326" },
   observer: { label: "Observer", color: "#34c759" },
 };
 
 const BOARD_ROLE_LABELS: Record<string, { label: string; color: string }> = {
-  chairperson: { label: "Chairperson", color: "#0071e3" },
+  chairperson: { label: "Chairperson", color: "#1457e6" },
   vice_chairperson: { label: "Vice Chairperson", color: "#5856d6" },
   secretary: { label: "Secretary", color: "#5856d6" },
-  member: { label: "Member", color: "#86868b" },
+  member: { label: "Member", color: "#667085" },
   observer: { label: "Observer", color: "#34c759" },
 };
 
@@ -120,55 +120,55 @@ function PeopleTab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-[#1d1d1f]">All Users</h2>
-          <p className="text-sm text-[#86868b]">Manage access, roles, and activation status</p>
+          <h2 className="text-lg font-semibold text-[#03123e]">All Users</h2>
+          <p className="text-sm text-[#667085]">Manage access, roles, and activation status</p>
         </div>
         <Button
           size="sm"
           onClick={() => setShowAdd(!showAdd)}
-          className="bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-xl h-9 px-4 text-sm font-medium"
+          className="bg-[#1457e6] hover:bg-[#1046b8] text-white rounded-xl h-9 px-4 text-sm font-medium"
         >
           <Plus size={14} className="mr-1.5" /> Add Person
         </Button>
       </div>
 
       {showAdd && (
-        <div className="bg-white border border-[#e5e5e7] rounded-2xl p-6 space-y-4">
-          <h3 className="font-semibold text-[#1d1d1f] text-sm">New Person</h3>
+        <div className="bg-white border border-[#e4e8f0] rounded-2xl p-6 space-y-4">
+          <h3 className="font-semibold text-[#03123e] text-sm">New Person</h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs text-[#86868b] mb-1 block">Full Name *</label>
+              <label className="text-xs text-[#667085] mb-1 block">Full Name *</label>
               <input
                 value={addForm.name}
                 onChange={(e) => setAddForm((f) => ({ ...f, name: e.target.value }))}
                 placeholder="Jane Smith"
-                className="w-full h-9 px-3 rounded-xl border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+                className="w-full h-9 px-3 rounded-xl border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6]"
               />
             </div>
             <div>
-              <label className="text-xs text-[#86868b] mb-1 block">Email *</label>
+              <label className="text-xs text-[#667085] mb-1 block">Email *</label>
               <input
                 value={addForm.email}
                 onChange={(e) => setAddForm((f) => ({ ...f, email: e.target.value }))}
-                placeholder="j.smith@meridian-energy.com"
-                className="w-full h-9 px-3 rounded-xl border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+                placeholder="j.smith@zchpc.ac.zw"
+                className="w-full h-9 px-3 rounded-xl border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6]"
               />
             </div>
             <div>
-              <label className="text-xs text-[#86868b] mb-1 block">Title</label>
+              <label className="text-xs text-[#667085] mb-1 block">Title</label>
               <input
                 value={addForm.title}
                 onChange={(e) => setAddForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="e.g. Non-Executive Director"
-                className="w-full h-9 px-3 rounded-xl border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+                className="w-full h-9 px-3 rounded-xl border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6]"
               />
             </div>
             <div>
-              <label className="text-xs text-[#86868b] mb-1 block">Role *</label>
+              <label className="text-xs text-[#667085] mb-1 block">Role *</label>
               <select
                 value={addForm.role}
                 onChange={(e) => setAddForm((f) => ({ ...f, role: e.target.value }))}
-                className="w-full h-9 px-3 rounded-xl border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3] bg-white"
+                className="w-full h-9 px-3 rounded-xl border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6] bg-white"
               >
                 <option value="member">Board Member</option>
                 <option value="admin">Secretary</option>
@@ -177,15 +177,15 @@ function PeopleTab() {
               </select>
             </div>
             <div>
-              <label className="text-xs text-[#86868b] mb-1 block">Initial Password</label>
+              <label className="text-xs text-[#667085] mb-1 block">Initial Password</label>
               <input
                 type="text"
                 value={addForm.password}
                 onChange={(e) => setAddForm((f) => ({ ...f, password: e.target.value }))}
                 placeholder="Leave blank to auto-generate"
-                className="w-full h-9 px-3 rounded-xl border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+                className="w-full h-9 px-3 rounded-xl border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6]"
               />
-              <p className="text-[11px] text-[#86868b] mt-1">
+              <p className="text-[11px] text-[#667085] mt-1">
                 Leave blank for a secure one-time password. Either way, the user must set their own on first sign-in.
               </p>
             </div>
@@ -193,12 +193,12 @@ function PeopleTab() {
 
           {newCredential && (
             <div className="rounded-xl border border-[#b3d9ff] bg-[#f0f7ff] p-4 space-y-2" data-testid="new-credential">
-              <p className="text-sm font-semibold text-[#1d1d1f]">One-time password — shown once</p>
-              <p className="text-xs text-[#86868b]">
+              <p className="text-sm font-semibold text-[#03123e]">One-time password — shown once</p>
+              <p className="text-xs text-[#667085]">
                 Relay this to <span className="font-medium">{newCredential.email}</span> over a secure channel.
                 They'll be required to change it when they first sign in.
               </p>
-              <code className="block select-all font-mono text-sm bg-white border border-[#e5e5e7] rounded-lg px-3 py-2">
+              <code className="block select-all font-mono text-sm bg-white border border-[#e4e8f0] rounded-lg px-3 py-2">
                 {newCredential.password}
               </code>
               <div className="flex justify-end">
@@ -219,7 +219,7 @@ function PeopleTab() {
               size="sm"
               onClick={addPerson}
               disabled={saving}
-              className="bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-xl"
+              className="bg-[#1457e6] hover:bg-[#1046b8] text-white rounded-xl"
             >
               {saving ? "Creating..." : "Create Person"}
             </Button>
@@ -227,23 +227,23 @@ function PeopleTab() {
         </div>
       )}
 
-      {isLoading && <div className="text-center py-16 text-[#86868b] text-sm">Loading...</div>}
+      {isLoading && <div className="text-center py-16 text-[#667085] text-sm">Loading...</div>}
 
-      <div className="bg-white rounded-2xl border border-[#e5e5e7] overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#e4e8f0] overflow-hidden">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-[#e5e5e7]">
-              <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Name</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Email</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Role</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Title</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Status</th>
-              <th className="text-right px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Actions</th>
+            <tr className="border-b border-[#e4e8f0]">
+              <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Name</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Email</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Role</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Title</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Status</th>
+              <th className="text-right px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Actions</th>
             </tr>
           </thead>
           <tbody>
             {list.map((person: any) => {
-              const roleInfo = ROLE_LABELS[person.role] || { label: person.role, color: "#86868b" };
+              const roleInfo = ROLE_LABELS[person.role] || { label: person.role, color: "#667085" };
               const isEditing = editingId === person.id;
               const isActive = person.active !== false;
 
@@ -251,9 +251,9 @@ function PeopleTab() {
                 <tr
                   key={person.id}
                   className={cn(
-                    "border-b border-[#f5f5f7] transition-colors",
+                    "border-b border-[#f5f7fc] transition-colors",
                     !isActive && "opacity-50",
-                    isEditing ? "bg-[#f0f6ff]" : "hover:bg-[#f5f5f7]"
+                    isEditing ? "bg-[#f0f6ff]" : "hover:bg-[#f5f7fc]"
                   )}
                   data-testid={`admin-person-${person.id}`}
                 >
@@ -262,27 +262,27 @@ function PeopleTab() {
                       <input
                         value={editForm.name}
                         onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
-                        className="w-full h-8 px-2 rounded-lg border border-[#0071e3] text-sm focus:outline-none"
+                        className="w-full h-8 px-2 rounded-lg border border-[#1457e6] text-sm focus:outline-none"
                       />
                     ) : (
                       <div className="flex items-center gap-3">
                         <div
                           className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold text-white flex-shrink-0"
-                          style={{ backgroundColor: person.avatarColor || "#86868b" }}
+                          style={{ backgroundColor: person.avatarColor || "#667085" }}
                         >
                           {getAvatarInitials(person.name)}
                         </div>
-                        <span className="font-medium text-[#1d1d1f] text-sm">{person.name}</span>
+                        <span className="font-medium text-[#03123e] text-sm">{person.name}</span>
                       </div>
                     )}
                   </td>
-                  <td className="px-6 py-3 text-sm text-[#86868b]">{person.email}</td>
+                  <td className="px-6 py-3 text-sm text-[#667085]">{person.email}</td>
                   <td className="px-6 py-3">
                     {isEditing ? (
                       <select
                         value={editForm.role}
                         onChange={(e) => setEditForm((f) => ({ ...f, role: e.target.value }))}
-                        className="h-8 px-2 rounded-lg border border-[#0071e3] text-sm focus:outline-none bg-white"
+                        className="h-8 px-2 rounded-lg border border-[#1457e6] text-sm focus:outline-none bg-white"
                       >
                         <option value="member">Board Member</option>
                         <option value="admin">Secretary</option>
@@ -298,12 +298,12 @@ function PeopleTab() {
                       </span>
                     )}
                   </td>
-                  <td className="px-6 py-3 text-sm text-[#86868b]">
+                  <td className="px-6 py-3 text-sm text-[#667085]">
                     {isEditing ? (
                       <input
                         value={editForm.title}
                         onChange={(e) => setEditForm((f) => ({ ...f, title: e.target.value }))}
-                        className="w-full h-8 px-2 rounded-lg border border-[#0071e3] text-sm focus:outline-none"
+                        className="w-full h-8 px-2 rounded-lg border border-[#1457e6] text-sm focus:outline-none"
                         placeholder="Title"
                       />
                     ) : (
@@ -333,7 +333,7 @@ function PeopleTab() {
                           </button>
                           <button
                             onClick={() => setEditingId(null)}
-                            className="p-1.5 rounded-lg text-[#86868b] hover:bg-[#f5f5f7] transition-colors"
+                            className="p-1.5 rounded-lg text-[#667085] hover:bg-[#f5f7fc] transition-colors"
                             title="Cancel"
                             aria-label="Cancel edit"
                           >
@@ -344,7 +344,7 @@ function PeopleTab() {
                         <>
                           <button
                             onClick={() => startEdit(person)}
-                            className="p-1.5 rounded-lg text-[#86868b] hover:bg-[#f5f5f7] transition-colors"
+                            className="p-1.5 rounded-lg text-[#667085] hover:bg-[#f5f7fc] transition-colors"
                             title="Edit"
                             aria-label="Edit person"
                           >
@@ -515,50 +515,50 @@ function BoardMembersTab() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-[#1d1d1f]">Board Memberships</h2>
-        <p className="text-sm text-[#86868b]">Manage board composition and member roles</p>
+        <h2 className="text-lg font-semibold text-[#03123e]">Board Memberships</h2>
+        <p className="text-sm text-[#667085]">Manage board composition and member roles</p>
       </div>
 
       <div className="grid grid-cols-[260px_1fr] gap-6">
-        <div className="bg-white rounded-2xl border border-[#e5e5e7] overflow-hidden self-start">
-          {boardsLoading && <div className="p-4 text-sm text-[#86868b]">Loading...</div>}
+        <div className="bg-white rounded-2xl border border-[#e4e8f0] overflow-hidden self-start">
+          {boardsLoading && <div className="p-4 text-sm text-[#667085]">Loading...</div>}
           {boardList.map((board: any) => (
             <button
               key={board.id}
               onClick={() => { setSelectedBoardId(board.id); setShowAddMember(false); setProxyLimitDraft(null); setWeightDrafts({}); }}
               className={cn(
-                "w-full text-left px-4 py-3 flex items-center justify-between border-b border-[#f5f5f7] last:border-0 transition-colors",
-                selectedBoardId === board.id ? "bg-[#0071e315]" : "hover:bg-[#f5f5f7]"
+                "w-full text-left px-4 py-3 flex items-center justify-between border-b border-[#f5f7fc] last:border-0 transition-colors",
+                selectedBoardId === board.id ? "bg-[#1457e615]" : "hover:bg-[#f5f7fc]"
               )}
             >
               <div>
-                <div className={cn("text-sm font-medium", selectedBoardId === board.id ? "text-[#0071e3]" : "text-[#1d1d1f]")}>
+                <div className={cn("text-sm font-medium", selectedBoardId === board.id ? "text-[#1457e6]" : "text-[#03123e]")}>
                   {board.abbreviation || board.name}
                 </div>
-                <div className="text-xs text-[#86868b]">{board.memberCount} members</div>
+                <div className="text-xs text-[#667085]">{board.memberCount} members</div>
               </div>
-              <ChevronRight size={14} className={cn("flex-shrink-0", selectedBoardId === board.id ? "text-[#0071e3]" : "text-[#c7c7cc]")} />
+              <ChevronRight size={14} className={cn("flex-shrink-0", selectedBoardId === board.id ? "text-[#1457e6]" : "text-[#c7c7cc]")} />
             </button>
           ))}
         </div>
 
         <div>
           {!selectedBoardId && (
-            <div className="bg-white rounded-2xl border border-[#e5e5e7] p-12 text-center">
+            <div className="bg-white rounded-2xl border border-[#e4e8f0] p-12 text-center">
               <Layout size={32} className="mx-auto text-[#c7c7cc] mb-3" />
-              <p className="text-sm text-[#86868b]">Select a board to manage its members</p>
+              <p className="text-sm text-[#667085]">Select a board to manage its members</p>
             </div>
           )}
 
           {selectedBoardId && (
-            <div className="bg-white rounded-2xl border border-[#e5e5e7] overflow-hidden">
-              <div className="px-6 py-4 border-b border-[#e5e5e7] flex items-center justify-between">
+            <div className="bg-white rounded-2xl border border-[#e4e8f0] overflow-hidden">
+              <div className="px-6 py-4 border-b border-[#e4e8f0] flex items-center justify-between">
                 <div>
-                  <h3 className="font-semibold text-[#1d1d1f]">{selectedBoard?.name}</h3>
-                  <p className="text-xs text-[#86868b]">{members.length} member{members.length !== 1 ? "s" : ""}</p>
+                  <h3 className="font-semibold text-[#03123e]">{selectedBoard?.name}</h3>
+                  <p className="text-xs text-[#667085]">{members.length} member{members.length !== 1 ? "s" : ""}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <label className="flex items-center gap-1.5 text-xs text-[#86868b]" title="Max proxies one member may hold on a single vote (0 disables proxy voting)">
+                  <label className="flex items-center gap-1.5 text-xs text-[#667085]" title="Max proxies one member may hold on a single vote (0 disables proxy voting)">
                     Proxy limit
                     <input
                       type="number"
@@ -568,14 +568,14 @@ function BoardMembersTab() {
                       onChange={(e) => setProxyLimitDraft(e.target.value)}
                       onBlur={saveProxyLimit}
                       onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
-                      className="h-7 w-14 px-2 rounded-lg border border-[#e5e5e7] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+                      className="h-7 w-14 px-2 rounded-lg border border-[#e4e8f0] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1457e6]"
                       data-testid="input-proxy-limit"
                     />
                   </label>
                   <Button
                     size="sm"
                     onClick={() => setShowAddMember(!showAddMember)}
-                    className="bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-xl h-8 px-3 text-xs"
+                    className="bg-[#1457e6] hover:bg-[#1046b8] text-white rounded-xl h-8 px-3 text-xs"
                   >
                     <Plus size={12} className="mr-1" /> Add Member
                   </Button>
@@ -583,13 +583,13 @@ function BoardMembersTab() {
               </div>
 
               {showAddMember && (
-                <div className="px-6 py-4 border-b border-[#e5e5e7] bg-[#f0f6ff] flex items-end gap-3">
+                <div className="px-6 py-4 border-b border-[#e4e8f0] bg-[#f0f6ff] flex items-end gap-3">
                   <div className="flex-1">
-                    <label className="text-xs text-[#86868b] mb-1 block">Person</label>
+                    <label className="text-xs text-[#667085] mb-1 block">Person</label>
                     <select
                       value={addMemberForm.personId}
                       onChange={(e) => setAddMemberForm((f) => ({ ...f, personId: e.target.value }))}
-                      className="w-full h-8 px-2 rounded-lg border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3] bg-white"
+                      className="w-full h-8 px-2 rounded-lg border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6] bg-white"
                     >
                       <option value="">Select person...</option>
                       {nonMembers.map((p: any) => (
@@ -598,11 +598,11 @@ function BoardMembersTab() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs text-[#86868b] mb-1 block">Role</label>
+                    <label className="text-xs text-[#667085] mb-1 block">Role</label>
                     <select
                       value={addMemberForm.roleInBoard}
                       onChange={(e) => setAddMemberForm((f) => ({ ...f, roleInBoard: e.target.value }))}
-                      className="h-8 px-2 rounded-lg border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3] bg-white"
+                      className="h-8 px-2 rounded-lg border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6] bg-white"
                     >
                       <option value="member">Member</option>
                       <option value="chairperson">Chairperson</option>
@@ -612,14 +612,14 @@ function BoardMembersTab() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs text-[#86868b] mb-1 block">Voting weight</label>
+                    <label className="text-xs text-[#667085] mb-1 block">Voting weight</label>
                     <input
                       type="number"
                       min={1}
                       step={1}
                       value={addMemberForm.votingWeight}
                       onChange={(e) => setAddMemberForm((f) => ({ ...f, votingWeight: e.target.value }))}
-                      className="h-8 w-20 px-2 rounded-lg border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3] bg-white"
+                      className="h-8 w-20 px-2 rounded-lg border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6] bg-white"
                       data-testid="input-add-member-weight"
                     />
                   </div>
@@ -627,7 +627,7 @@ function BoardMembersTab() {
                     size="sm"
                     onClick={addMember}
                     disabled={saving}
-                    className="bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-xl h-8 px-3 text-xs"
+                    className="bg-[#1457e6] hover:bg-[#1046b8] text-white rounded-xl h-8 px-3 text-xs"
                   >
                     {saving ? "Adding..." : "Add"}
                   </Button>
@@ -638,37 +638,37 @@ function BoardMembersTab() {
               )}
 
               {membersLoading ? (
-                <div className="p-8 text-center text-sm text-[#86868b]">Loading members...</div>
+                <div className="p-8 text-center text-sm text-[#667085]">Loading members...</div>
               ) : members.length === 0 ? (
-                <div className="p-8 text-center text-sm text-[#86868b]">No members yet</div>
+                <div className="p-8 text-center text-sm text-[#667085]">No members yet</div>
               ) : (
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-[#f5f5f7]">
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Member</th>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Board Role</th>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">System Role</th>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Voting Weight</th>
-                      <th className="text-right px-6 py-3 text-xs font-medium text-[#86868b] uppercase tracking-wide">Remove</th>
+                    <tr className="border-b border-[#f5f7fc]">
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Member</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Board Role</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">System Role</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Voting Weight</th>
+                      <th className="text-right px-6 py-3 text-xs font-medium text-[#667085] uppercase tracking-wide">Remove</th>
                     </tr>
                   </thead>
                   <tbody>
                     {members.map((m: any) => {
-                      const boardRoleInfo = BOARD_ROLE_LABELS[m.roleInBoard] || { label: m.roleInBoard, color: "#86868b" };
-                      const sysRoleInfo = ROLE_LABELS[m.person?.role] || { label: m.person?.role, color: "#86868b" };
+                      const boardRoleInfo = BOARD_ROLE_LABELS[m.roleInBoard] || { label: m.roleInBoard, color: "#667085" };
+                      const sysRoleInfo = ROLE_LABELS[m.person?.role] || { label: m.person?.role, color: "#667085" };
                       return (
-                        <tr key={m.id} className="border-b border-[#f5f5f7] hover:bg-[#f9f9f9] transition-colors">
+                        <tr key={m.id} className="border-b border-[#f5f7fc] hover:bg-[#f9f9f9] transition-colors">
                           <td className="px-6 py-3">
                             <div className="flex items-center gap-3">
                               <div
                                 className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold text-white flex-shrink-0"
-                                style={{ backgroundColor: m.person?.avatarColor || "#86868b" }}
+                                style={{ backgroundColor: m.person?.avatarColor || "#667085" }}
                               >
                                 {getAvatarInitials(m.person?.name || "?")}
                               </div>
                               <div>
-                                <div className="text-sm font-medium text-[#1d1d1f]">{m.person?.name}</div>
-                                <div className="text-xs text-[#86868b]">{m.person?.title || m.person?.email}</div>
+                                <div className="text-sm font-medium text-[#03123e]">{m.person?.name}</div>
+                                <div className="text-xs text-[#667085]">{m.person?.title || m.person?.email}</div>
                               </div>
                             </div>
                           </td>
@@ -690,7 +690,7 @@ function BoardMembersTab() {
                           </td>
                           <td className="px-6 py-3">
                             {m.roleInBoard === "observer" || m.roleInBoard === "secretary" ? (
-                              <span className="text-xs text-[#86868b]">—</span>
+                              <span className="text-xs text-[#667085]">—</span>
                             ) : (
                               <input
                                 type="number"
@@ -700,7 +700,7 @@ function BoardMembersTab() {
                                 onChange={(e) => setWeightDrafts((d) => ({ ...d, [m.personId]: e.target.value }))}
                                 onBlur={() => saveWeight(m)}
                                 onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
-                                className="h-7 w-16 px-2 rounded-lg border border-[#e5e5e7] text-sm focus:outline-none focus:ring-2 focus:ring-[#0071e3] bg-white"
+                                className="h-7 w-16 px-2 rounded-lg border border-[#e4e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1457e6] bg-white"
                                 data-testid={`input-weight-${m.personId}`}
                               />
                             )}
@@ -746,24 +746,24 @@ const ACTION_CATEGORIES = [
 
 const ACTION_ICONS: Record<string, { icon: React.FC<{size?: number}>, color: string }> = {
   login:                    { icon: LogIn,       color: "#34c759" },
-  document_uploaded:        { icon: FileText,    color: "#0071e3" },
-  document_viewed:          { icon: FileText,    color: "#86868b" },
+  document_uploaded:        { icon: FileText,    color: "#1457e6" },
+  document_viewed:          { icon: FileText,    color: "#667085" },
   document_deleted:         { icon: FileText,    color: "#ff3b30" },
-  vote_created:             { icon: Vote,        color: "#0071e3" },
+  vote_created:             { icon: Vote,        color: "#1457e6" },
   vote_cast:                { icon: Vote,        color: "#34c759" },
-  vote_extended:            { icon: Vote,        color: "#ff9500" },
-  vote_cancelled:           { icon: Vote,        color: "#ff9500" },
+  vote_extended:            { icon: Vote,        color: "#f78326" },
+  vote_cancelled:           { icon: Vote,        color: "#f78326" },
   vote_deleted:             { icon: Vote,        color: "#ff3b30" },
   vote_material_uploaded:   { icon: Vote,        color: "#5856d6" },
-  vote_material_downloaded: { icon: Vote,        color: "#86868b" },
-  meeting_created:          { icon: CalendarDays, color: "#0071e3" },
-  meeting_updated:          { icon: CalendarDays, color: "#ff9500" },
+  vote_material_downloaded: { icon: Vote,        color: "#667085" },
+  meeting_created:          { icon: CalendarDays, color: "#1457e6" },
+  meeting_updated:          { icon: CalendarDays, color: "#f78326" },
   meeting_deleted:          { icon: CalendarDays, color: "#ff3b30" },
-  minutes_saved:            { icon: ScrollText,  color: "#0071e3" },
-  minutes_status_changed:   { icon: ScrollText,  color: "#ff9500" },
+  minutes_saved:            { icon: ScrollText,  color: "#1457e6" },
+  minutes_status_changed:   { icon: ScrollText,  color: "#f78326" },
   minutes_signed:           { icon: ScrollText,  color: "#34c759" },
-  task_created:             { icon: CheckSquare, color: "#0071e3" },
-  task_updated:             { icon: CheckSquare, color: "#ff9500" },
+  task_created:             { icon: CheckSquare, color: "#1457e6" },
+  task_updated:             { icon: CheckSquare, color: "#f78326" },
   task_deleted:             { icon: CheckSquare, color: "#ff3b30" },
   task_evidence_uploaded:   { icon: CheckSquare, color: "#5856d6" },
   data_reset:               { icon: Database,    color: "#ff3b30" },
@@ -833,24 +833,24 @@ function AuditTab() {
   return (
     <div className="space-y-4">
       {/* Controls */}
-      <div className="bg-white border border-[#e5e5e7] rounded-2xl p-4">
+      <div className="bg-white border border-[#e4e8f0] rounded-2xl p-4">
         <div className="flex items-center gap-3 flex-wrap">
           {/* Search */}
           <div className="relative flex-1 min-w-48">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868b]" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#667085]" />
             <input
               type="text"
               placeholder="Search logs..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-2 text-sm border border-[#e5e5e7] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 focus:border-[#0071e3]"
+              className="w-full pl-8 pr-3 py-2 text-sm border border-[#e4e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1457e6]/20 focus:border-[#1457e6]"
             />
           </div>
           {/* Person filter */}
           <select
             value={personFilter}
             onChange={e => setPersonFilter(e.target.value)}
-            className="text-sm border border-[#e5e5e7] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 focus:border-[#0071e3] bg-white"
+            className="text-sm border border-[#e4e8f0] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1457e6]/20 focus:border-[#1457e6] bg-white"
           >
             <option value="">All users</option>
             {people.map((p: any) => (
@@ -861,7 +861,7 @@ function AuditTab() {
           <select
             value={categoryFilter}
             onChange={e => setCategoryFilter(e.target.value)}
-            className="text-sm border border-[#e5e5e7] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 focus:border-[#0071e3] bg-white"
+            className="text-sm border border-[#e4e8f0] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1457e6]/20 focus:border-[#1457e6] bg-white"
           >
             {ACTION_CATEGORIES.map(c => (
               <option key={c.id} value={c.id}>{c.label}</option>
@@ -870,21 +870,21 @@ function AuditTab() {
           {/* Refresh */}
           <button
             onClick={() => setRefreshKey(k => k + 1)}
-            className="p-2 rounded-xl border border-[#e5e5e7] text-[#86868b] hover:bg-[#f5f5f7] transition-colors"
+            className="p-2 rounded-xl border border-[#e4e8f0] text-[#667085] hover:bg-[#f5f7fc] transition-colors"
             title="Refresh"
           >
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
           </button>
-          <span className="text-xs text-[#86868b] ml-auto">{filtered.length} {filtered.length === 1 ? "entry" : "entries"}</span>
+          <span className="text-xs text-[#667085] ml-auto">{filtered.length} {filtered.length === 1 ? "entry" : "entries"}</span>
         </div>
       </div>
 
       {/* Log table */}
-      <div className="bg-white border border-[#e5e5e7] rounded-2xl overflow-hidden">
+      <div className="bg-white border border-[#e4e8f0] rounded-2xl overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center h-40 text-sm text-[#86868b]">Loading audit log...</div>
+          <div className="flex items-center justify-center h-40 text-sm text-[#667085]">Loading audit log...</div>
         ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-40 text-[#86868b]">
+          <div className="flex flex-col items-center justify-center h-40 text-[#667085]">
             <ClipboardList size={28} className="mb-2 opacity-30" />
             <p className="text-sm">No log entries found</p>
           </div>
@@ -892,51 +892,51 @@ function AuditTab() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#e5e5e7] bg-[#f5f5f7]">
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide w-44">Time</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide">User</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide">Action</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide">Detail</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide w-32">IP Address</th>
+                <tr className="border-b border-[#e4e8f0] bg-[#f5f7fc]">
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide w-44">Time</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide">User</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide">Action</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide">Detail</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide w-32">IP Address</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f5f5f7]">
+              <tbody className="divide-y divide-[#f5f7fc]">
                 {filtered.map(row => {
-                  const actionMeta = ACTION_ICONS[row.action] || { icon: ClipboardList, color: "#86868b" };
+                  const actionMeta = ACTION_ICONS[row.action] || { icon: ClipboardList, color: "#667085" };
                   const Icon = actionMeta.icon;
                   const detail = extractDetail(row);
                   const person = row.person;
                   const initials = person ? getAvatarInitials(person.name) : "?";
-                  const roleInfo = ROLE_LABELS[person?.role] || { label: person?.role || "Unknown", color: "#86868b" };
+                  const roleInfo = ROLE_LABELS[person?.role] || { label: person?.role || "Unknown", color: "#667085" };
                   return (
                     <tr key={row.id} className="hover:bg-[#f9f9fb] transition-colors">
-                      <td className="px-4 py-3 text-xs text-[#86868b] whitespace-nowrap font-mono">{formatTs(row.createdAt)}</td>
+                      <td className="px-4 py-3 text-xs text-[#667085] whitespace-nowrap font-mono">{formatTs(row.createdAt)}</td>
                       <td className="px-4 py-3">
                         {person ? (
                           <div className="flex items-center gap-2">
                             <div
                               className="w-6 h-6 rounded-full flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0"
-                              style={{ backgroundColor: person.avatarColor || "#0071e3" }}
+                              style={{ backgroundColor: person.avatarColor || "#1457e6" }}
                             >
                               {initials}
                             </div>
                             <div>
-                              <div className="text-xs font-medium text-[#1d1d1f] leading-tight">{person.name}</div>
+                              <div className="text-xs font-medium text-[#03123e] leading-tight">{person.name}</div>
                               <div className="text-[10px]" style={{ color: roleInfo.color }}>{roleInfo.label}</div>
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs text-[#86868b]">System</span>
+                          <span className="text-xs text-[#667085]">System</span>
                         )}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1.5">
                           <span style={{ color: actionMeta.color }}><Icon size={12} /></span>
-                          <span className="text-xs font-medium text-[#1d1d1f]">{row.actionLabel || row.action}</span>
+                          <span className="text-xs font-medium text-[#03123e]">{row.actionLabel || row.action}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-xs text-[#3c3c43] max-w-[200px] truncate" title={detail}>{detail}</td>
-                      <td className="px-4 py-3 text-xs text-[#86868b] font-mono">{row.ipAddress || "—"}</td>
+                      <td className="px-4 py-3 text-xs text-[#667085] font-mono">{row.ipAddress || "—"}</td>
                     </tr>
                   );
                 })}
@@ -994,24 +994,24 @@ function SystemTab() {
   return (
     <div className="space-y-4">
       {!demoMode && (
-        <div className="bg-white border border-[#e5e5e7] rounded-2xl p-6 text-sm text-[#86868b]">
+        <div className="bg-white border border-[#e4e8f0] rounded-2xl p-6 text-sm text-[#667085]">
           Destructive maintenance actions (e.g. “Reset All Data”) are available only in demo builds.
         </div>
       )}
       {demoMode && (
-      <div className="bg-white border border-[#e5e5e7] rounded-2xl p-6">
+      <div className="bg-white border border-[#e4e8f0] rounded-2xl p-6">
         <div className="flex items-start gap-4">
           <div className="w-10 h-10 bg-[#ff3b3015] text-[#ff3b30] rounded-xl flex items-center justify-center flex-shrink-0">
             <RotateCcw size={18} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-base font-semibold text-[#1d1d1f]">Reset All Data</h3>
-            <p className="text-sm text-[#86868b] mt-1 leading-relaxed">
+            <h3 className="text-base font-semibold text-[#03123e]">Reset All Data</h3>
+            <p className="text-sm text-[#667085] mt-1 leading-relaxed">
               Clears all meetings, votes, tasks, minutes, and documents from the system. Company structure, people, and board rooms will be preserved.
             </p>
 
-            <div className="mt-4 bg-[#f5f5f7] rounded-xl p-4 space-y-2">
-              <p className="text-xs font-semibold text-[#1d1d1f] uppercase tracking-wide">What gets cleared</p>
+            <div className="mt-4 bg-[#f5f7fc] rounded-xl p-4 space-y-2">
+              <p className="text-xs font-semibold text-[#03123e] uppercase tracking-wide">What gets cleared</p>
               <div className="grid grid-cols-2 gap-1 text-sm text-[#3c3c43]">
                 {["Meetings & agendas", "Votes & vote records", "Tasks & evidence", "Minutes & signatures", "Documents", "Uploaded files"].map(item => (
                   <div key={item} className="flex items-center gap-1.5">
@@ -1020,7 +1020,7 @@ function SystemTab() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs font-semibold text-[#1d1d1f] uppercase tracking-wide mt-3">What is preserved</p>
+              <p className="text-xs font-semibold text-[#03123e] uppercase tracking-wide mt-3">What is preserved</p>
               <div className="grid grid-cols-2 gap-1 text-sm text-[#3c3c43]">
                 {["Organisation", "All 20 people", "All 5 board rooms", "Board memberships"].map(item => (
                   <div key={item} className="flex items-center gap-1.5">
@@ -1040,7 +1040,7 @@ function SystemTab() {
                   <RotateCcw size={14} />
                   Reset All Data
                 </button>
-                <span className="text-xs text-[#86868b] italic">for demo only</span>
+                <span className="text-xs text-[#667085] italic">for demo only</span>
               </div>
             ) : (
               <div className="mt-4 border border-[#ff3b3040] bg-[#fff5f5] rounded-xl p-4 space-y-3">
@@ -1054,7 +1054,7 @@ function SystemTab() {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   onKeyDown={e => e.key === "Enter" && canSubmit && !loading && handleReset()}
-                  className="w-48 px-3 py-2 text-sm border border-[#e5e5e7] rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#ff3b30]/30"
+                  className="w-48 px-3 py-2 text-sm border border-[#e4e8f0] rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#ff3b30]/30"
                   autoFocus
                 />
                 <div className="flex gap-2">
@@ -1068,7 +1068,7 @@ function SystemTab() {
                   <button
                     onClick={() => { setConfirming(false); setPassword(""); }}
                     disabled={loading}
-                    className="px-4 py-2 text-sm font-medium text-[#1d1d1f] bg-white border border-[#e5e5e7] rounded-xl hover:bg-[#f5f5f7] transition-colors"
+                    className="px-4 py-2 text-sm font-medium text-[#03123e] bg-white border border-[#e4e8f0] rounded-xl hover:bg-[#f5f7fc] transition-colors"
                   >
                     Cancel
                   </button>
@@ -1087,8 +1087,8 @@ function SystemTab() {
 
 const ENTITY_META: Record<string, { label: string; icon: any; color: string }> = {
   vote: { label: "Vote", icon: Vote, color: "#5856d6" },
-  meeting: { label: "Meeting", icon: CalendarDays, color: "#0071e3" },
-  task: { label: "Task", icon: CheckSquare, color: "#ff9500" },
+  meeting: { label: "Meeting", icon: CalendarDays, color: "#1457e6" },
+  task: { label: "Task", icon: CheckSquare, color: "#f78326" },
   document: { label: "Document", icon: FileText, color: "#34c759" },
 };
 
@@ -1133,20 +1133,20 @@ function RecycleBinTab() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-[#e5e5e7] rounded-2xl p-4">
+      <div className="bg-white border border-[#e4e8f0] rounded-2xl p-4">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 bg-[#5856d615] text-[#5856d6] rounded-xl flex items-center justify-center flex-shrink-0">
             <Trash2 size={16} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-semibold text-[#1d1d1f]">Deleted records</h3>
-            <p className="text-xs text-[#86868b] mt-0.5">
+            <h3 className="text-sm font-semibold text-[#03123e]">Deleted records</h3>
+            <p className="text-xs text-[#667085] mt-0.5">
               Every deleted vote, meeting, task, and document is snapshotted here. Restore brings it back into its list; the deletion stays on the audit trail.
             </p>
           </div>
           <button
             onClick={() => setRefreshKey(k => k + 1)}
-            className="p-2 rounded-xl border border-[#e5e5e7] text-[#86868b] hover:bg-[#f5f5f7] transition-colors"
+            className="p-2 rounded-xl border border-[#e4e8f0] text-[#667085] hover:bg-[#f5f7fc] transition-colors"
             title="Refresh"
           >
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
@@ -1154,11 +1154,11 @@ function RecycleBinTab() {
         </div>
       </div>
 
-      <div className="bg-white border border-[#e5e5e7] rounded-2xl overflow-hidden">
+      <div className="bg-white border border-[#e4e8f0] rounded-2xl overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center h-40 text-sm text-[#86868b]">Loading recycle bin...</div>
+          <div className="flex items-center justify-center h-40 text-sm text-[#667085]">Loading recycle bin...</div>
         ) : rows.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-40 text-[#86868b]">
+          <div className="flex flex-col items-center justify-center h-40 text-[#667085]">
             <Trash2 size={28} className="mb-2 opacity-30" />
             <p className="text-sm">Nothing has been deleted</p>
           </div>
@@ -1166,17 +1166,17 @@ function RecycleBinTab() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#e5e5e7] bg-[#f5f5f7]">
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide w-32">Type</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide">Record</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide w-44">Deleted</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#86868b] uppercase tracking-wide">Status</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-[#86868b] uppercase tracking-wide w-32">Action</th>
+                <tr className="border-b border-[#e4e8f0] bg-[#f5f7fc]">
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide w-32">Type</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide">Record</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide w-44">Deleted</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[#667085] uppercase tracking-wide">Status</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-[#667085] uppercase tracking-wide w-32">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f5f5f7]">
+              <tbody className="divide-y divide-[#f5f7fc]">
                 {rows.map(row => {
-                  const meta = ENTITY_META[row.entityType] || { label: row.entityType, icon: ClipboardList, color: "#86868b" };
+                  const meta = ENTITY_META[row.entityType] || { label: row.entityType, icon: ClipboardList, color: "#667085" };
                   const Icon = meta.icon;
                   return (
                     <tr key={row.id} className="hover:bg-[#f9f9fb] transition-colors" data-testid={`deleted-record-${row.id}`}>
@@ -1186,10 +1186,10 @@ function RecycleBinTab() {
                           {meta.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-[#1d1d1f]">{row.title}</td>
+                      <td className="px-4 py-3 text-[#03123e]">{row.title}</td>
                       <td className="px-4 py-3">
-                        <div className="text-xs text-[#86868b] whitespace-nowrap font-mono">{formatTs(row.deletedAt)}</div>
-                        {row.deletedBy && <div className="text-[10px] text-[#86868b]">by {row.deletedBy.name}</div>}
+                        <div className="text-xs text-[#667085] whitespace-nowrap font-mono">{formatTs(row.deletedAt)}</div>
+                        {row.deletedBy && <div className="text-[10px] text-[#667085]">by {row.deletedBy.name}</div>}
                       </td>
                       <td className="px-4 py-3">
                         {row.restoredAt ? (
@@ -1197,7 +1197,7 @@ function RecycleBinTab() {
                             <Check size={12} /> Restored{row.restoredBy ? ` by ${row.restoredBy.name}` : ""}
                           </span>
                         ) : (
-                          <span className="text-xs text-[#86868b]">In bin</span>
+                          <span className="text-xs text-[#667085]">In bin</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -1211,7 +1211,7 @@ function RecycleBinTab() {
                             confirmLabel={restoringId === row.id ? "Restoring..." : "Restore"}
                             destructive={false}
                             ariaLabel="Restore record"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0071e3] border border-[#0071e3]/30 rounded-lg hover:bg-[#0071e3]/5 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1457e6] border border-[#1457e6]/30 rounded-lg hover:bg-[#1457e6]/5 transition-colors"
                           >
                             <RotateCcw size={13} /> Restore
                           </ConfirmButton>
@@ -1243,7 +1243,7 @@ export default function SecretaryAdmin() {
   const [activeTab, setActiveTab] = useState("people");
 
   return (
-    <div className="flex h-screen bg-[#f5f5f7]">
+    <div className="flex h-screen bg-[#f5f7fc]">
       <SecretarySidebar />
       <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 overflow-y-auto">
         <div className="max-w-5xl mx-auto p-8 space-y-6">
@@ -1252,12 +1252,12 @@ export default function SecretaryAdmin() {
               <ShieldCheck size={18} />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-[#1d1d1f]">Admin Panel</h1>
-              <p className="text-sm text-[#86868b] mt-0.5">Manage users, board memberships, and access</p>
+              <h1 className="text-2xl font-semibold text-[#03123e]">Admin Panel</h1>
+              <p className="text-sm text-[#667085] mt-0.5">Manage users, board memberships, and access</p>
             </div>
           </div>
 
-          <div className="flex gap-1 bg-white border border-[#e5e5e7] rounded-2xl p-1 self-start w-fit">
+          <div className="flex gap-1 bg-white border border-[#e4e8f0] rounded-2xl p-1 self-start w-fit">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -1265,8 +1265,8 @@ export default function SecretaryAdmin() {
                 className={cn(
                   "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors",
                   activeTab === id
-                    ? "bg-[#0071e3] text-white"
-                    : "text-[#1d1d1f] hover:bg-[#f5f5f7]"
+                    ? "bg-[#1457e6] text-white"
+                    : "text-[#03123e] hover:bg-[#f5f7fc]"
                 )}
                 data-testid={`admin-tab-${id}`}
               >

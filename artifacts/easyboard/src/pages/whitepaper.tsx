@@ -1,44 +1,45 @@
 import { Link } from "wouter";
 import { ArrowLeft, Shield } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function Whitepaper() {
   return (
-    <div className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f]">
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#e5e5e7] px-6 py-4 flex items-center justify-between">
+    <div className="min-h-screen bg-[#f5f7fc] text-[#03123e]">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#e4e8f0] px-6 py-4 flex items-center justify-between">
         <Link href="/">
-          <button className="flex items-center gap-2 text-[#86868b] hover:text-[#1d1d1f] transition-colors text-sm font-medium">
+          <button className="flex items-center gap-2 text-[#667085] hover:text-[#03123e] transition-colors text-sm font-medium">
             <ArrowLeft size={16} />
-            Back to LQGovernance
+            <BrandLogo className="w-[72px] h-12" />
           </button>
         </Link>
-        <div className="flex items-center gap-2 text-sm text-[#86868b]">
-          <Shield size={14} className="text-[#0071e3]" />
+        <div className="flex items-center gap-2 text-sm text-[#667085]">
+          <Shield size={14} className="text-[#1457e6]" />
           Security Architecture
         </div>
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-16">
         <div className="mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 bg-[#0071e3]/10 text-[#0071e3] text-xs font-semibold px-3 py-1.5 rounded-full tracking-wide uppercase">
+          <div className="inline-flex items-center gap-2 bg-[#1457e6]/10 text-[#1457e6] text-xs font-semibold px-3 py-1.5 rounded-full tracking-wide uppercase">
             <Shield size={12} />
             Security White Paper
           </div>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight text-[#1d1d1f]">
-            LQGovernance Security Architecture
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight text-[#03123e]">
+            ZCHPC Security Architecture
           </h1>
-          <p className="text-[#86868b] text-lg leading-relaxed">
+          <p className="text-[#667085] text-lg leading-relaxed">
             Why Open Source and Self-Hosted Is the Secure Choice for Board Management
           </p>
         </div>
 
-        <div className="bg-white border border-[#e5e5e7] rounded-2xl p-6 mb-12">
-          <h2 className="text-lg font-semibold mb-3 text-[#1d1d1f]">Executive Summary</h2>
-          <p className="text-[#86868b] leading-relaxed">
+        <div className="bg-white border border-[#e4e8f0] rounded-2xl p-6 mb-12">
+          <h2 className="text-lg font-semibold mb-3 text-[#03123e]">Executive Summary</h2>
+          <p className="text-[#667085] leading-relaxed">
             Board management platforms handle the most sensitive information in any organization: M&A valuations,
             executive compensation, legal privilege, strategic plans, and regulatory filings. The security architecture
             of the platform handling this information deserves scrutiny beyond marketing claims and compliance certificates.
           </p>
-          <p className="text-[#86868b] leading-relaxed mt-3">
+          <p className="text-[#667085] leading-relaxed mt-3">
             This document addresses the ten most common objections raised against open-source, self-hosted board
             management platforms — and demonstrates why each objection, when examined on its merits, argues in
             favor of the open-source model rather than against it.
@@ -90,7 +91,7 @@ Compliance certifications are a necessary but insufficient condition for securit
 
 Typical vendor approach: board documents are sent to a cloud AI provider through the vendor's infrastructure. The customer has no visibility into the data pipeline — what is sent, how it is processed, whether it is retained, or whether it is used for model training.
 
-LQGovernance approach: AI calls go directly from the organization's server to the AI provider — no intermediary infrastructure. Every AI call is visible in the source code, so the exact data payload sent and received can be audited. The provider is configurable: the Anthropic API (optionally through an Anthropic-compatible gateway you host yourself), or fully local / OpenAI-compatible inference (Ollama, vLLM, LM Studio and similar — set AI_PROVIDER=openai-compatible and AI_BASE_URL) so board documents never leave your network at all. AI can also be disabled entirely. No vendor-hosted platform can offer this level of auditability because they do not provide their source code.`}
+ZCHPC approach: AI calls go directly from the organization's server to the AI provider — no intermediary infrastructure. Every AI call is visible in the source code, so the exact data payload sent and received can be audited. The provider is configurable: the Anthropic API (optionally through an Anthropic-compatible gateway you host yourself), or fully local / OpenAI-compatible inference (Ollama, vLLM, LM Studio and similar — set AI_PROVIDER=openai-compatible and AI_BASE_URL) so board documents never leave your network at all. AI can also be disabled entirely. No vendor-hosted platform can offer this level of auditability because they do not provide their source code.`}
             question="When I use your AI features, where exactly does my document text go? Through whose infrastructure? Is it retained?"
           />
 
@@ -99,7 +100,7 @@ LQGovernance approach: AI calls go directly from the organization's server to th
             title='"Self-hosted software requires dedicated security expertise"'
             content={`Any organization with a board of directors has IT infrastructure. That infrastructure team already manages email servers, ERP systems, CRM platforms, and network security. A Node.js application with PostgreSQL is well within the competency of any professional IT department.
 
-LQGovernance's dependency footprint is minimal and entirely mainstream: Express (widely deployed web framework), PostgreSQL (25+ year track record), React (used by the largest consumer and enterprise platforms globally), bcryptjs, JWT, SHA-256 — industry-standard security primitives.
+ZCHPC's dependency footprint is minimal and entirely mainstream: Express (widely deployed web framework), PostgreSQL (25+ year track record), React (used by the largest consumer and enterprise platforms globally), bcryptjs, JWT, SHA-256 — industry-standard security primitives.
 
 The cost comparison: the annual licensing fee for a typical proprietary board management platform ($50,000–$150,000+) exceeds the annual cost of infrastructure and maintenance for a self-hosted deployment by a significant multiple. The organization spends less and gets more control.`}
             question="What is the total annual cost of your platform including implementation, training, and support? Have you compared that to the cost of a self-hosted deployment?"
@@ -128,7 +129,7 @@ With a self-hosted platform: the organization's own security team has immediate 
           <Section
             number="8"
             title='"Board portals require enterprise-grade encryption"'
-            content={`LQGovernance uses open cryptographic standards you can verify in the source: bcryptjs (adaptive hashing) for password storage, Ed25519 for per-user minutes signatures and SHA-256 for vote-certificate integrity, TOTP for two-factor authentication, and JWT with configurable expiry for session management. Transport encryption (TLS) is terminated at your reverse proxy, and encrypted database connections (SSL) and encryption at rest are configured on your own infrastructure — the same operator-provided controls any self-hosted platform relies on.
+            content={`ZCHPC uses open cryptographic standards you can verify in the source: bcryptjs (adaptive hashing) for password storage, Ed25519 for per-user minutes signatures and SHA-256 for vote-certificate integrity, TOTP for two-factor authentication, and JWT with configurable expiry for session management. Transport encryption (TLS) is terminated at your reverse proxy, and encrypted database connections (SSL) and encryption at rest are configured on your own infrastructure — the same operator-provided controls any self-hosted platform relies on.
 
 There is no proprietary "enterprise-grade" encryption that differs from these open standards. SHA-256 is SHA-256; the mathematics do not change based on licensing fees. The difference is that with open source you can verify the implementation, and with closed source you trust a claim.`}
             question="Name one cryptographic algorithm in your platform that is not available in open source."
@@ -137,7 +138,7 @@ There is no proprietary "enterprise-grade" encryption that differs from these op
           <Section
             number="9"
             title={`"Open-source projects can't keep pace with security patches"`}
-            content={`LQGovernance's core dependencies are among the most actively maintained software projects in existence: PostgreSQL (25-year track record, timely security releases), Node.js / Express (backed by the OpenJS Foundation, millions of production deployments), React (maintained by one of the largest technology companies). These projects issue security advisories and patches on a faster cadence than most proprietary software vendors.
+            content={`ZCHPC's core dependencies are among the most actively maintained software projects in existence: PostgreSQL (25-year track record, timely security releases), Node.js / Express (backed by the OpenJS Foundation, millions of production deployments), React (maintained by one of the largest technology companies). These projects issue security advisories and patches on a faster cadence than most proprietary software vendors.
 
 By contrast, proprietary platforms disclose vulnerabilities only when the vendor chooses to — and customers have no way to independently verify whether a vulnerability exists, when it was discovered, or how long it took to patch.`}
             question="How long, on average, between when your team discovers a vulnerability and when your customers are notified? With open source, the answer is public record."
@@ -152,24 +153,24 @@ These controls are implemented identically regardless of whether the software is
             question="Please cite the specific regulation that requires a proprietary vendor rather than the implementation of specific security controls."
           />
 
-          <div className="mt-16 p-8 bg-[#0071e3]/8 border border-[#0071e3]/20 rounded-2xl text-center space-y-4">
-            <h2 className="text-2xl font-semibold text-[#1d1d1f]">Conclusion</h2>
-            <p className="text-[#86868b] leading-relaxed max-w-xl mx-auto">
+          <div className="mt-16 p-8 bg-[#1457e6]/8 border border-[#1457e6]/20 rounded-2xl text-center space-y-4">
+            <h2 className="text-2xl font-semibold text-[#03123e]">Conclusion</h2>
+            <p className="text-[#667085] leading-relaxed max-w-xl mx-auto">
               The security debate around board management platforms ultimately reduces to a simple question:{" "}
-              <strong className="text-[#1d1d1f]">Do you want security you can verify, or security you must trust?</strong>
+              <strong className="text-[#03123e]">Do you want security you can verify, or security you must trust?</strong>
             </p>
-            <p className="text-[#86868b]">
+            <p className="text-[#667085]">
               Proprietary platforms ask for trust. Open-source platforms offer proof.
             </p>
-            <p className="text-sm text-[#86868b] mt-4">
+            <p className="text-sm text-[#667085] mt-4">
               For organizations handling the most sensitive governance information — M&A strategy, legal privilege, executive
               compensation, regulatory filings — the ability to independently verify security architecture is not a luxury.
               It is a fiduciary responsibility.
             </p>
           </div>
 
-          <p className="text-xs text-[#86868b] text-center pb-8">
-            LQGovernance is open source under the MIT License. The complete source code, database schema, AI integration,
+          <p className="text-xs text-[#667085] text-center pb-8">
+            ZCHPC is open source under the MIT License. The complete source code, database schema, AI integration,
             and security architecture are available for audit at any time.
           </p>
         </div>
@@ -187,17 +188,17 @@ function Section({ number, title, content, question }: {
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-4">
-        <div className="w-8 h-8 rounded-full bg-[#0071e3]/15 text-[#0071e3] text-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+        <div className="w-8 h-8 rounded-full bg-[#1457e6]/15 text-[#1457e6] text-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
           {number}
         </div>
-        <h2 className="text-xl font-semibold text-[#1d1d1f] leading-snug">{title}</h2>
+        <h2 className="text-xl font-semibold text-[#03123e] leading-snug">{title}</h2>
       </div>
       <div className="ml-12 space-y-3">
         {content.split("\n\n").map((para, i) => (
-          <p key={i} className="text-[#86868b] leading-relaxed">{para}</p>
+          <p key={i} className="text-[#667085] leading-relaxed">{para}</p>
         ))}
-        <div className="mt-4 pl-4 border-l-2 border-[#0071e3]/40">
-          <p className="text-sm text-[#0071e3] italic leading-relaxed">
+        <div className="mt-4 pl-4 border-l-2 border-[#1457e6]/40">
+          <p className="text-sm text-[#1457e6] italic leading-relaxed">
             The question to ask: "{question}"
           </p>
         </div>

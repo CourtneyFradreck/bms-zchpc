@@ -16,25 +16,25 @@ import { CheckCircle, XCircle, Edit3, Sparkles, Clock, FileText, ChevronDown, Ch
 
 const ACTION_TYPE_LABELS: Record<string, { label: string; color: string }> = {
   create_minutes:    { label: 'Create Minutes',    color: '#5856d6' },
-  create_vote:       { label: 'Create Vote',        color: '#0071e3' },
+  create_vote:       { label: 'Create Vote',        color: '#1457e6' },
   create_meeting:    { label: 'Create Meeting',     color: '#34c759' },
-  create_task:       { label: 'Create Task',        color: '#ff9500' },
+  create_task:       { label: 'Create Task',        color: '#f78326' },
   create_workflow:   { label: 'Create Workflow',    color: '#5856d6' },
   close_task:        { label: 'Close Task',         color: '#34c759' },
-  attach_to_meeting: { label: 'Attach Document',    color: '#86868b' },
+  attach_to_meeting: { label: 'Attach Document',    color: '#667085' },
   flag_confidential: { label: 'Flag Confidential',  color: '#ff3b30' },
 };
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="text-xs font-medium text-[#1d1d1f] mb-1.5 block">{label}</label>
+      <label className="text-xs font-medium text-[#03123e] mb-1.5 block">{label}</label>
       {children}
     </div>
   );
 }
 
-const INPUT_CLS = "w-full px-3 py-2 bg-[#f5f5f7] rounded-xl text-sm border-0 focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30";
+const INPUT_CLS = "w-full px-3 py-2 bg-[#f5f7fc] rounded-xl text-sm border-0 focus:outline-none focus:ring-2 focus:ring-[#1457e6]/30";
 
 export default function PendingActions() {
   const { data: actions, isLoading } = useListPendingActions({ status: 'pending' });
@@ -251,72 +251,72 @@ export default function PendingActions() {
   }
 
   return (
-    <div className="flex h-screen bg-[#f5f5f7]">
+    <div className="flex h-screen bg-[#f5f7fc]">
       <SecretarySidebar />
       <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 overflow-y-auto">
         <div className="max-w-3xl mx-auto p-8 space-y-6">
           <div>
-            <h1 className="text-2xl font-semibold text-[#1d1d1f]">Pending AI Actions</h1>
-            <p className="text-sm text-[#86868b] mt-1">Review what the AI wants to create. You approve — it executes.</p>
+            <h1 className="text-2xl font-semibold text-[#03123e]">Pending AI Actions</h1>
+            <p className="text-sm text-[#667085] mt-1">Review what the AI wants to create. You approve — it executes.</p>
           </div>
 
-          {isLoading && <div className="text-center py-16 text-[#86868b] text-sm">Loading...</div>}
+          {isLoading && <div className="text-center py-16 text-[#667085] text-sm">Loading...</div>}
 
           {!isLoading && (!actions || (actions as any[]).length === 0) && (
             <div className="text-center py-16">
               <CheckCircle size={40} className="text-[#34c759] mx-auto mb-4" />
-              <div className="text-[#1d1d1f] font-medium">All caught up</div>
-              <div className="text-[#86868b] text-sm mt-1">No pending AI actions. Upload a document to get started.</div>
+              <div className="text-[#03123e] font-medium">All caught up</div>
+              <div className="text-[#667085] text-sm mt-1">No pending AI actions. Upload a document to get started.</div>
             </div>
           )}
 
           <div className="space-y-4">
             {(actions as any[] || []).map((action: any) => {
-              const typeInfo = ACTION_TYPE_LABELS[action.actionType] || { label: action.actionType, color: '#86868b' };
+              const typeInfo = ACTION_TYPE_LABELS[action.actionType] || { label: action.actionType, color: '#667085' };
               const confidence = action.aiConfidence ? Math.round(action.aiConfidence * 100) : null;
               const isEditing = editingId === action.id;
               const isCreateMinutes = action.actionType === 'create_minutes';
 
               return (
-                <div key={action.id} className="bg-white rounded-2xl border border-[#e5e5e7] p-6 space-y-4" data-testid={`pending-action-${action.id}`}>
+                <div key={action.id} className="bg-white rounded-2xl border border-[#e4e8f0] p-6 space-y-4" data-testid={`pending-action-${action.id}`}>
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-2">
-                      <Sparkles size={14} className="text-[#0071e3]" />
+                      <Sparkles size={14} className="text-[#1457e6]" />
                       <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
                         style={{ backgroundColor: typeInfo.color + '20', color: typeInfo.color }}>
                         {typeInfo.label}
                       </span>
                       {confidence !== null && (
-                        <span className="text-xs text-[#86868b]">{confidence}% confident</span>
+                        <span className="text-xs text-[#667085]">{confidence}% confident</span>
                       )}
                     </div>
-                    <div className="flex items-center gap-1 text-xs text-[#86868b]">
+                    <div className="flex items-center gap-1 text-xs text-[#667085]">
                       <Clock size={12} />
                       {new Date(action.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </div>
                   </div>
 
                   {action.documentTitle && (
-                    <div className="flex items-center gap-2 text-xs text-[#86868b]">
+                    <div className="flex items-center gap-2 text-xs text-[#667085]">
                       <FileText size={12} />
                       Source:{' '}
                       {action.documentId ? (
-                        <a href={`/api/documents/${action.documentId}/download`} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0071e3] hover:underline">
+                        <a href={`/api/documents/${action.documentId}/download`} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1457e6] hover:underline">
                           {action.documentTitle}
                         </a>
                       ) : (
-                        <span className="font-medium text-[#1d1d1f]">{action.documentTitle}</span>
+                        <span className="font-medium text-[#03123e]">{action.documentTitle}</span>
                       )}
                     </div>
                   )}
 
-                  <div className="text-sm text-[#1d1d1f]">
+                  <div className="text-sm text-[#03123e]">
                     <span className="font-medium">AI says: </span>
                     {action.aiDescription || 'No description provided'}
                   </div>
 
                   {action.aiSourceQuote && (
-                    <blockquote className={`border-l-2 pl-3 text-sm italic text-[#6e6e73] ${action.sourceQuoteVerified === false ? 'border-[#ff3b30]' : 'border-[#0071e3]/40'}`}>
+                    <blockquote className={`border-l-2 pl-3 text-sm italic text-[#6e6e73] ${action.sourceQuoteVerified === false ? 'border-[#ff3b30]' : 'border-[#1457e6]/40'}`}>
                       “{action.aiSourceQuote}”
                       {action.sourceQuoteVerified === true && (
                         <span className="block not-italic text-xs text-[#34c759] mt-1">✓ quote found in the source document</span>
@@ -325,7 +325,7 @@ export default function PendingActions() {
                         <span className="block not-italic text-xs font-medium text-[#ff3b30] mt-1">✕ quote NOT found in the source document — possibly hallucinated. Open the source before deciding.</span>
                       )}
                       {action.sourceQuoteVerified == null && (
-                        <span className="block not-italic text-xs text-[#86868b] mt-1">— from the source document (not machine-checked)</span>
+                        <span className="block not-italic text-xs text-[#667085] mt-1">— from the source document (not machine-checked)</span>
                       )}
                     </blockquote>
                   )}
@@ -333,11 +333,11 @@ export default function PendingActions() {
                   {/* Minutes meeting picker — always visible for create_minutes */}
                   {isCreateMinutes && !isEditing && (
                     <div className="p-4 bg-[#f0f6ff] rounded-xl space-y-2">
-                      <div className="text-xs font-medium text-[#0071e3]">Link to a meeting (optional):</div>
+                      <div className="text-xs font-medium text-[#1457e6]">Link to a meeting (optional):</div>
                       <select
                         value={selectedMeetings[action.id] || ''}
                         onChange={(e) => setSelectedMeetings((prev) => ({ ...prev, [action.id]: e.target.value }))}
-                        className="w-full px-3 py-2 bg-white rounded-xl text-sm border border-[#e5e5e7] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30"
+                        className="w-full px-3 py-2 bg-white rounded-xl text-sm border border-[#e4e8f0] focus:outline-none focus:ring-2 focus:ring-[#1457e6]/30"
                         data-testid="select-minutes-meeting-picker"
                       >
                         <option value="">No meeting — create standalone</option>
@@ -352,17 +352,17 @@ export default function PendingActions() {
 
                   {/* Structured edit form */}
                   {isEditing && (
-                    <div className="border-t border-[#f5f5f7] space-y-3">
+                    <div className="border-t border-[#f5f7fc] space-y-3">
                       {renderEditForm(action)}
                       <div className="flex gap-2 pt-1">
                         <button onClick={() => handleEditSave(action)}
                           disabled={approveMutation.isPending}
-                          className="px-4 py-2 bg-[#0071e3] text-white rounded-xl text-sm font-medium hover:bg-[#0077ed] transition-colors disabled:opacity-50"
+                          className="px-4 py-2 bg-[#1457e6] text-white rounded-xl text-sm font-medium hover:bg-[#1046b8] transition-colors disabled:opacity-50"
                           data-testid="button-save-edit">
                           Save & Approve
                         </button>
                         <button onClick={() => setEditingId(null)}
-                          className="px-4 py-2 bg-[#f5f5f7] text-[#1d1d1f] rounded-xl text-sm font-medium hover:bg-[#ebebed] transition-colors">
+                          className="px-4 py-2 bg-[#f5f7fc] text-[#03123e] rounded-xl text-sm font-medium hover:bg-[#eaf0fb] transition-colors">
                           Cancel
                         </button>
                       </div>
@@ -371,7 +371,7 @@ export default function PendingActions() {
 
                   {/* Action buttons */}
                   {!isEditing && (
-                    <div className="flex items-center gap-2 pt-2 border-t border-[#f5f5f7]">
+                    <div className="flex items-center gap-2 pt-2 border-t border-[#f5f7fc]">
                       <button
                         onClick={() => isCreateMinutes ? handleApproveMinutes(action) : handleApprove(action.id, undefined, action)}
                         disabled={approveMutation.isPending}
@@ -382,7 +382,7 @@ export default function PendingActions() {
                       </button>
                       <button
                         onClick={() => startEdit(action)}
-                        className="flex items-center gap-1.5 px-4 py-2 bg-[#f5f5f7] text-[#1d1d1f] rounded-xl text-sm font-medium hover:bg-[#ebebed] transition-colors"
+                        className="flex items-center gap-1.5 px-4 py-2 bg-[#f5f7fc] text-[#03123e] rounded-xl text-sm font-medium hover:bg-[#eaf0fb] transition-colors"
                         data-testid="button-edit-action"
                       >
                         <Edit3 size={14} /> Edit

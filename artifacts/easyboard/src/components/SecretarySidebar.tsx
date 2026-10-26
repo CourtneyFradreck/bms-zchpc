@@ -6,6 +6,8 @@ import { useOrganization } from '@/hooks/use-organization';
 import { useListPendingActions } from '@workspace/api-client-react';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { AiSearchModal } from '@/components/AiSearchModal';
+import { BrandLogo } from '@/components/BrandLogo';
+import { brand } from '@/lib/brand';
 import {
   LayoutDashboard, Inbox, FileText, Vote, Calendar, CheckSquare,
   File, Users, Settings, LogOut, ShieldCheck, Network, Menu, Search
@@ -34,13 +36,13 @@ function SidebarBody({ orgName, onNavigate, onSearch }: { orgName?: string; onNa
 
   return (
     <div className="flex flex-col h-full">
-      <div className="p-6 border-b border-[#e5e5e7]">
+      <div className="p-6 border-b border-[#e4e8f0]">
         <Link href="/secretary">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={onNavigate}>
-            <div className="w-8 h-8 bg-[#0071e3] text-white rounded-lg flex items-center justify-center text-sm font-bold">✦</div>
-            <div>
-              <div className="text-sm font-semibold text-[#1d1d1f] leading-tight">LQGovernance</div>
-              <div className="text-xs text-[#86868b]">{orgName || ' '}</div>
+          <div className="flex flex-col items-start gap-3 cursor-pointer" onClick={onNavigate}>
+            <BrandLogo className="w-36 h-24" />
+            <div className="border-l-2 border-[#f78326] pl-3">
+              <div className="text-sm font-semibold text-[#03123e] leading-tight">Board Management Portal</div>
+              <div className="text-xs text-[#667085] mt-1">{orgName || brand.fullName}</div>
             </div>
           </div>
         </Link>
@@ -49,7 +51,7 @@ function SidebarBody({ orgName, onNavigate, onSearch }: { orgName?: string; onNa
       <div className="px-4 pt-4">
         <button
           onClick={() => { onSearch(); onNavigate?.(); }}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-[#86868b] bg-[#f5f5f7] hover:bg-[#ebebed] transition-colors"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-[#667085] bg-[#f5f7fc] hover:bg-[#eaf0fb] transition-colors"
           data-testid="button-open-ai-search"
         >
           <Search size={15} /> Ask the board archive…
@@ -66,14 +68,14 @@ function SidebarBody({ orgName, onNavigate, onSearch }: { orgName?: string; onNa
                 onClick={onNavigate}
                 className={cn(
                   'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer',
-                  isActive ? 'bg-[#0071e3] text-white' : 'text-[#1d1d1f] hover:bg-[#f5f5f7]'
+                  isActive ? 'bg-[#1457e6] text-white' : 'text-[#03123e] hover:bg-[#f5f7fc]'
                 )}
                 data-testid={`nav-${label.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 <Icon size={16} className="flex-shrink-0" />
                 <span className="flex-1">{label}</span>
                 {isPending && pendingCount > 0 && (
-                  <span className={cn('text-xs px-1.5 py-0.5 rounded-full font-semibold', isActive ? 'bg-white text-[#0071e3]' : 'bg-[#ff3b30] text-white')}>
+                  <span className={cn('text-xs px-1.5 py-0.5 rounded-full font-semibold', isActive ? 'bg-white text-[#1457e6]' : 'bg-[#ff3b30] text-white')}>
                     {pendingCount}
                   </span>
                 )}
@@ -84,16 +86,16 @@ function SidebarBody({ orgName, onNavigate, onSearch }: { orgName?: string; onNa
       </nav>
 
       {user && (
-        <div className="p-4 border-t border-[#e5e5e7]">
+        <div className="p-4 border-t border-[#e4e8f0]">
           <div className="flex items-center gap-3 px-3 py-2">
-            <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold text-white flex-shrink-0" style={{ backgroundColor: user.avatarColor || '#0071e3' }}>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold text-white flex-shrink-0" style={{ backgroundColor: user.avatarColor || '#1457e6' }}>
               {getAvatarInitials(user.name)}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-medium text-[#1d1d1f] truncate">{user.name}</div>
-              <div className="text-xs text-[#86868b] truncate">{user.title || user.role}</div>
+              <div className="text-sm font-medium text-[#03123e] truncate">{user.name}</div>
+              <div className="text-xs text-[#667085] truncate">{user.title || user.role}</div>
             </div>
-            <button onClick={logout} className="text-[#86868b] hover:text-[#ff3b30] transition-colors p-1" data-testid="button-logout" aria-label="Sign out">
+            <button onClick={logout} className="text-[#667085] hover:text-[#ff3b30] transition-colors p-1" data-testid="button-logout" aria-label="Sign out">
               <LogOut size={14} />
             </button>
           </div>
@@ -111,15 +113,15 @@ export function SecretarySidebar() {
   return (
     <>
       {/* Desktop: fixed sidebar (lg and up) */}
-      <aside className="hidden lg:flex w-64 flex-col h-screen bg-white border-r border-[#e5e5e7] fixed left-0 top-0 z-40">
+      <aside className="hidden lg:flex w-64 flex-col h-screen bg-white border-r border-[#e4e8f0] fixed left-0 top-0 z-40">
         <SidebarBody orgName={org?.name} onSearch={() => setSearchOpen(true)} />
       </aside>
 
       {/* Mobile: top bar with hamburger + search (below lg) */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 h-14 z-40 bg-white border-b border-[#e5e5e7] flex items-center justify-between px-4">
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-14 z-40 bg-white border-b border-[#e4e8f0] flex items-center justify-between px-4">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
-            <button aria-label="Open menu" className="p-2 -ml-2 text-[#1d1d1f]"><Menu size={20} /></button>
+            <button aria-label="Open menu" className="p-2 -ml-2 text-[#03123e]"><Menu size={20} /></button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 w-72">
             <SheetTitle className="sr-only">Navigation</SheetTitle>
@@ -127,10 +129,10 @@ export function SecretarySidebar() {
           </SheetContent>
         </Sheet>
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-[#0071e3] text-white rounded-lg flex items-center justify-center text-xs font-bold">✦</div>
-          <span className="text-sm font-semibold text-[#1d1d1f]">LQGovernance</span>
+          <BrandLogo className="w-[72px] h-12" />
+          <span className="text-xs font-semibold text-[#03123e]">Board Portal</span>
         </div>
-        <button aria-label="Search the board archive" onClick={() => setSearchOpen(true)} className="p-2 -mr-2 text-[#1d1d1f]"><Search size={18} /></button>
+        <button aria-label="Search the board archive" onClick={() => setSearchOpen(true)} className="p-2 -mr-2 text-[#03123e]"><Search size={18} /></button>
       </header>
 
       {searchOpen && <AiSearchModal onClose={() => setSearchOpen(false)} />}

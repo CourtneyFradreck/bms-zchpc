@@ -47,18 +47,18 @@ interface Workflow {
 }
 
 const stageStatusConfig = {
-  pending:   { icon: Clock,         color: "#86868b", label: "Waiting"  },
-  active:    { icon: AlertCircle,   color: "#0071e3", label: "In Vote"  },
+  pending:   { icon: Clock,         color: "#667085", label: "Waiting"  },
+  active:    { icon: AlertCircle,   color: "#1457e6", label: "In Vote"  },
   approved:  { icon: CheckCircle2, color: "#34c759", label: "Endorsed" },
   rejected:  { icon: XCircle,       color: "#ff3b30", label: "Rejected" },
-  cancelled: { icon: XCircle,       color: "#86868b", label: "Cancelled"},
+  cancelled: { icon: XCircle,       color: "#667085", label: "Cancelled"},
 };
 
 const workflowStatusConfig = {
-  active:    { label: "In Progress", color: "#0071e3" },
+  active:    { label: "In Progress", color: "#1457e6" },
   completed: { label: "Completed",   color: "#34c759" },
   rejected:  { label: "Rejected",    color: "#ff3b30" },
-  cancelled: { label: "Cancelled",   color: "#86868b" },
+  cancelled: { label: "Cancelled",   color: "#667085" },
 };
 
 const approvalTypeLabel: Record<string, string> = {
@@ -81,18 +81,18 @@ export default function WorkflowDetail() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen bg-[#f5f5f7]">
+      <div className="flex min-h-screen bg-[#f5f7fc]">
         <SecretarySidebar />
-        <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 p-8 text-[#86868b] text-sm">Loading…</main>
+        <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 p-8 text-[#667085] text-sm">Loading…</main>
       </div>
     );
   }
 
   if (!workflow) {
     return (
-      <div className="flex min-h-screen bg-[#f5f5f7]">
+      <div className="flex min-h-screen bg-[#f5f7fc]">
         <SecretarySidebar />
-        <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 p-8 text-[#86868b] text-sm">Workflow not found.</main>
+        <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 p-8 text-[#667085] text-sm">Workflow not found.</main>
       </div>
     );
   }
@@ -101,27 +101,27 @@ export default function WorkflowDetail() {
   const completedCount = workflow.stages.filter((s) => s.status === "approved").length;
 
   return (
-    <div className="flex min-h-screen bg-[#f5f5f7]">
+    <div className="flex min-h-screen bg-[#f5f7fc]">
       <SecretarySidebar />
       <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 p-8">
         <div className="max-w-3xl">
           <Link href="/secretary/workflows">
-            <button className="flex items-center gap-1.5 text-sm text-[#86868b] hover:text-[#1d1d1f] mb-6 transition-colors">
+            <button className="flex items-center gap-1.5 text-sm text-[#667085] hover:text-[#03123e] mb-6 transition-colors">
               <ArrowLeft size={14} />
               All Workflows
             </button>
           </Link>
 
-          <div className="bg-white rounded-2xl border border-[#e5e5e7] p-6 mb-6">
+          <div className="bg-white rounded-2xl border border-[#e4e8f0] p-6 mb-6">
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 bg-[#0071e3]/10 rounded-xl flex items-center justify-center">
-                  <GitBranch size={18} className="text-[#0071e3]" />
+                <div className="w-9 h-9 bg-[#1457e6]/10 rounded-xl flex items-center justify-center">
+                  <GitBranch size={18} className="text-[#1457e6]" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-semibold text-[#1d1d1f]">{workflow.title}</h1>
+                  <h1 className="text-xl font-semibold text-[#03123e]">{workflow.title}</h1>
                   {workflow.boardName && (
-                    <p className="text-xs text-[#86868b]">Final approver: {workflow.boardName}</p>
+                    <p className="text-xs text-[#667085]">Final approver: {workflow.boardName}</p>
                   )}
                 </div>
               </div>
@@ -134,10 +134,10 @@ export default function WorkflowDetail() {
             </div>
 
             {workflow.description && (
-              <p className="text-sm text-[#86868b] mb-4">{workflow.description}</p>
+              <p className="text-sm text-[#667085] mb-4">{workflow.description}</p>
             )}
 
-            <div className="flex items-center gap-4 text-xs text-[#86868b] border-t border-[#f5f5f7] pt-4 mt-4">
+            <div className="flex items-center gap-4 text-xs text-[#667085] border-t border-[#f5f7fc] pt-4 mt-4">
               <span>{completedCount} of {workflow.stages.length} stages complete</span>
               <span>Created {new Date(workflow.createdAt).toLocaleDateString("en-GB")}</span>
             </div>
@@ -153,7 +153,7 @@ export default function WorkflowDetail() {
                 <div key={stage.id}>
                   <div
                     className="bg-white rounded-2xl border p-5 transition-all"
-                    style={{ borderColor: stage.status === "active" ? "#0071e3" : "#e5e5e7" }}
+                    style={{ borderColor: stage.status === "active" ? "#1457e6" : "#e4e8f0" }}
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -164,7 +164,7 @@ export default function WorkflowDetail() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs font-semibold text-[#86868b]">
+                          <span className="text-xs font-semibold text-[#667085]">
                             Stage {stage.stageIndex + 1}
                           </span>
                           <span
@@ -174,12 +174,12 @@ export default function WorkflowDetail() {
                             {cfg.label}
                           </span>
                         </div>
-                        <h3 className="font-medium text-[#1d1d1f] mb-0.5">{stage.title}</h3>
+                        <h3 className="font-medium text-[#03123e] mb-0.5">{stage.title}</h3>
                         {stage.description && (
-                          <p className="text-sm text-[#86868b] mb-3">{stage.description}</p>
+                          <p className="text-sm text-[#667085] mb-3">{stage.description}</p>
                         )}
 
-                        <div className="flex items-center gap-4 text-xs text-[#86868b] mb-3">
+                        <div className="flex items-center gap-4 text-xs text-[#667085] mb-3">
                           {stage.boardName && (
                             <span className="flex items-center gap-1">
                               <Users size={12} />
@@ -193,21 +193,21 @@ export default function WorkflowDetail() {
                         </div>
 
                         {stage.vote && (
-                          <div className="bg-[#f5f5f7] rounded-xl p-3 flex items-center justify-between">
+                          <div className="bg-[#f5f7fc] rounded-xl p-3 flex items-center justify-between">
                             <div className="flex items-center gap-2 min-w-0 mr-3">
-                              <Vote size={13} className="text-[#86868b] flex-shrink-0" />
-                              <span className="text-xs text-[#86868b] font-mono flex-shrink-0">{stage.vote.resolutionNumber}</span>
-                              <span className="text-xs text-[#1d1d1f] font-medium truncate">{stage.vote.title}</span>
+                              <Vote size={13} className="text-[#667085] flex-shrink-0" />
+                              <span className="text-xs text-[#667085] font-mono flex-shrink-0">{stage.vote.resolutionNumber}</span>
+                              <span className="text-xs text-[#03123e] font-medium truncate">{stage.vote.title}</span>
                             </div>
                             <div className="flex items-center gap-3 flex-shrink-0">
                               {stage.voteStats && (
-                                <span className="text-xs text-[#86868b]">
+                                <span className="text-xs text-[#667085]">
                                   {stage.voteStats.votesCast}/{stage.voteStats.totalVoters} voted
                                   {stage.voteStats.votesCast > 0 && ` · ${stage.voteStats.approvalsCount} approved`}
                                 </span>
                               )}
                               <Link href={`/secretary/votes/${stage.vote.id}`}>
-                                <button className="flex items-center gap-1 text-xs text-[#0071e3] hover:underline">
+                                <button className="flex items-center gap-1 text-xs text-[#1457e6] hover:underline">
                                   View vote
                                   <ExternalLink size={11} />
                                 </button>
@@ -217,7 +217,7 @@ export default function WorkflowDetail() {
                         )}
 
                         {stage.status === "pending" && (
-                          <p className="text-xs text-[#86868b] italic">
+                          <p className="text-xs text-[#667085] italic">
                             Waiting for the previous stage to be approved before this vote opens.
                           </p>
                         )}
@@ -227,7 +227,7 @@ export default function WorkflowDetail() {
 
                   {!isLast && (
                     <div className="flex justify-center py-1">
-                      <ChevronRight size={14} className="text-[#86868b] rotate-90" />
+                      <ChevronRight size={14} className="text-[#667085] rotate-90" />
                     </div>
                   )}
                 </div>
@@ -238,7 +238,7 @@ export default function WorkflowDetail() {
           {workflow.status === "completed" && (
             <div className="mt-6 bg-[#34c759]/10 border border-[#34c759]/30 rounded-2xl p-4 flex items-center gap-3">
               <CheckCircle2 size={18} className="text-[#34c759] flex-shrink-0" />
-              <p className="text-sm text-[#1d1d1f]">
+              <p className="text-sm text-[#03123e]">
                 All stages completed. The final board approval has been granted.
               </p>
             </div>
@@ -247,7 +247,7 @@ export default function WorkflowDetail() {
           {workflow.status === "rejected" && (
             <div className="mt-6 bg-[#ff3b30]/10 border border-[#ff3b30]/30 rounded-2xl p-4 flex items-center gap-3">
               <XCircle size={18} className="text-[#ff3b30] flex-shrink-0" />
-              <p className="text-sm text-[#1d1d1f]">
+              <p className="text-sm text-[#03123e]">
                 This workflow was rejected at one of the stages. Remaining stages have been cancelled.
               </p>
             </div>

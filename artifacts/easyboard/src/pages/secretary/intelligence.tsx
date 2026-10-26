@@ -162,19 +162,19 @@ function StatCard({ icon: Icon, iconColor, title, total, lines }: {
   lines: { label: string; value: number; color?: string }[];
 }) {
   return (
-    <div className="bg-white rounded-xl border border-[#e5e5e7] p-5 hover:shadow-sm transition-shadow">
+    <div className="bg-white rounded-xl border border-[#e4e8f0] p-5 hover:shadow-sm transition-shadow">
       <div className="flex items-center gap-2.5 mb-3">
         <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: iconColor + "15" }}>
           <Icon size={16} style={{ color: iconColor }} />
         </div>
-        <div className="text-sm font-medium text-[#86868b]">{title}</div>
+        <div className="text-sm font-medium text-[#667085]">{title}</div>
       </div>
-      <div className="text-2xl font-semibold text-[#1d1d1f] mb-2">{total}</div>
+      <div className="text-2xl font-semibold text-[#03123e] mb-2">{total}</div>
       <div className="space-y-1">
         {lines.map((l, i) => (
           <div key={i} className="flex items-center justify-between text-xs">
-            <span className="text-[#86868b]">{l.label}</span>
-            <span className={l.color || "text-[#1d1d1f]"} style={{ fontWeight: 500 }}>{l.value}</span>
+            <span className="text-[#667085]">{l.label}</span>
+            <span className={l.color || "text-[#03123e]"} style={{ fontWeight: 500 }}>{l.value}</span>
           </div>
         ))}
       </div>
@@ -195,18 +195,18 @@ function ProjectCard({ project, onViewTrail }: { project: ProjectData; onViewTra
   };
 
   return (
-    <div className="bg-white rounded-xl border border-[#e5e5e7] p-5 hover:shadow-sm transition-shadow">
+    <div className="bg-white rounded-xl border border-[#e4e8f0] p-5 hover:shadow-sm transition-shadow">
       <div className="flex items-start justify-between mb-3">
         <div>
-          <h3 className="text-sm font-semibold text-[#1d1d1f]">{project.name}</h3>
-          <p className="text-xs text-[#86868b]">{project.subtitle}</p>
+          <h3 className="text-sm font-semibold text-[#03123e]">{project.name}</h3>
+          <p className="text-xs text-[#667085]">{project.subtitle}</p>
         </div>
         <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${statusColors[project.statusIcon] || "text-gray-600 bg-gray-50"}`}>
           {statusIcons[project.statusIcon] || "📋"} {project.status}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-[#86868b] mb-3 flex-wrap">
+      <div className="flex items-center gap-2 text-xs text-[#667085] mb-3 flex-wrap">
         <span className="flex items-center gap-1">
           <Calendar size={12} className="text-emerald-500" />
           {project.meetings} meetings
@@ -223,7 +223,7 @@ function ProjectCard({ project, onViewTrail }: { project: ProjectData; onViewTra
         </span>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-[#86868b] mb-3">
+      <div className="flex items-center gap-2 text-xs text-[#667085] mb-3">
         <CheckSquare size={12} className="text-red-500" />
         <span>{project.tasks.total} tasks ({project.tasks.done} done, {project.tasks.open} open)</span>
         {project.tasks.overdue > 0 && (
@@ -235,16 +235,16 @@ function ProjectCard({ project, onViewTrail }: { project: ProjectData; onViewTra
       </div>
 
       {project.latest && (
-        <div className="text-xs text-[#1d1d1f] mb-3 bg-[#f5f5f7] rounded-lg px-3 py-2">
-          <span className="text-[#86868b]">Latest:</span>{" "}
+        <div className="text-xs text-[#03123e] mb-3 bg-[#f5f7fc] rounded-lg px-3 py-2">
+          <span className="text-[#667085]">Latest:</span>{" "}
           {project.latest.title}
-          {project.latest.date && <span className="text-[#86868b]"> ({formatDate(project.latest.date)})</span>}
+          {project.latest.date && <span className="text-[#667085]"> ({formatDate(project.latest.date)})</span>}
         </div>
       )}
 
       <button
         onClick={() => onViewTrail(project.searchTerm)}
-        className="text-xs text-[#0071e3] font-medium hover:underline flex items-center gap-1 mt-1"
+        className="text-xs text-[#1457e6] font-medium hover:underline flex items-center gap-1 mt-1"
       >
         View Trail <ChevronRight size={12} />
       </button>
@@ -271,18 +271,18 @@ function DecisionTimeline({ timeline, onSelectVote }: { timeline: TimelineItem[]
   };
 
   return (
-    <div className="bg-white rounded-xl border border-[#e5e5e7] p-5">
-      <h3 className="text-sm font-semibold text-[#1d1d1f] mb-4 flex items-center gap-2">
-        <Clock size={14} className="text-[#0071e3]" />
+    <div className="bg-white rounded-xl border border-[#e4e8f0] p-5">
+      <h3 className="text-sm font-semibold text-[#03123e] mb-4 flex items-center gap-2">
+        <Clock size={14} className="text-[#1457e6]" />
         Decision Timeline
       </h3>
       <div className="overflow-x-auto">
         <div className="flex gap-0 min-w-max">
           {[...months.entries()].map(([month, items], mi) => (
             <div key={month} className="flex flex-col items-start min-w-[140px]">
-              <div className="text-xs font-medium text-[#86868b] mb-3 px-1">{month}</div>
+              <div className="text-xs font-medium text-[#667085] mb-3 px-1">{month}</div>
               <div className="relative w-full">
-                <div className="absolute top-[5px] left-0 right-0 h-[2px] bg-[#e5e5e7]" />
+                <div className="absolute top-[5px] left-0 right-0 h-[2px] bg-[#e4e8f0]" />
                 <div className="flex flex-col gap-2 relative">
                   {items.map((item) => (
                     <button
@@ -295,10 +295,10 @@ function DecisionTimeline({ timeline, onSelectVote }: { timeline: TimelineItem[]
                         style={{ backgroundColor: statusColor[item.status || ""] || "#9ca3af" }}
                       />
                       <div className="leading-tight">
-                        <div className="text-[11px] text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors line-clamp-2">
+                        <div className="text-[11px] text-[#03123e] group-hover:text-[#1457e6] transition-colors line-clamp-2">
                           {item.title.length > 35 ? item.title.slice(0, 35) + "…" : item.title}
                         </div>
-                        <div className="text-[10px] text-[#86868b]">{item.board}</div>
+                        <div className="text-[10px] text-[#667085]">{item.board}</div>
                       </div>
                     </button>
                   ))}
@@ -324,15 +324,15 @@ function QuickFilters({ onSearch, activeQuery }: { onSearch: (q: string) => void
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <span className="text-xs text-[#86868b]">Quick filters:</span>
+      <span className="text-xs text-[#667085]">Quick filters:</span>
       {filters.map((f) => (
         <button
           key={f.query}
           onClick={() => onSearch(activeQuery === f.query ? "" : f.query)}
           className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
             activeQuery === f.query
-              ? "bg-[#0071e3] text-white border-[#0071e3]"
-              : "bg-white text-[#1d1d1f] border-[#d2d2d7] hover:border-[#0071e3] hover:text-[#0071e3]"
+              ? "bg-[#1457e6] text-white border-[#1457e6]"
+              : "bg-white text-[#03123e] border-[#d2d2d7] hover:border-[#1457e6] hover:text-[#1457e6]"
           }`}
         >
           {f.label}
@@ -362,7 +362,7 @@ function ResultsPanel({ matches, onSelect, selectedId }: {
         const color = NODE_COLORS[type];
         return (
           <div key={type}>
-            <div className="text-xs font-medium text-[#86868b] mb-2 capitalize flex items-center gap-1.5 sticky top-0 bg-white py-1 z-10">
+            <div className="text-xs font-medium text-[#667085] mb-2 capitalize flex items-center gap-1.5 sticky top-0 bg-white py-1 z-10">
               <Icon size={12} style={{ color }} />
               {type === "minutes" ? "Minutes" : type + "s"} ({grouped[type].length})
             </div>
@@ -374,15 +374,15 @@ function ResultsPanel({ matches, onSelect, selectedId }: {
                   onClick={() => onSelect(node)}
                   className={`w-full text-left p-3 rounded-lg border transition-all ${
                     selectedId === node.id
-                      ? "border-[#0071e3] bg-blue-50/50 shadow-sm"
-                      : "border-[#e5e5e7] bg-white hover:border-[#0071e3]/40"
+                      ? "border-[#1457e6] bg-blue-50/50 shadow-sm"
+                      : "border-[#e4e8f0] bg-white hover:border-[#1457e6]/40"
                   }`}
                   style={{ borderLeftWidth: 3, borderLeftColor: color }}
                 >
-                  <div className="text-xs font-medium text-[#1d1d1f] line-clamp-2 mb-1">{node.label}</div>
+                  <div className="text-xs font-medium text-[#03123e] line-clamp-2 mb-1">{node.label}</div>
                   <div className="flex items-center gap-2">
                     {node.status && <StatusBadge status={node.status} />}
-                    {node.date && <span className="text-[10px] text-[#86868b]">{formatDate(node.date)}</span>}
+                    {node.date && <span className="text-[10px] text-[#667085]">{formatDate(node.date)}</span>}
                   </div>
                 </button>
               ))}
@@ -406,18 +406,18 @@ function DetailSidebar({ node, edges, allNodes, onSelectNode, onClose }: {
   const link = getNodeLink(node);
 
   return (
-    <div className="w-80 bg-white border-l border-[#e5e5e7] overflow-y-auto flex-shrink-0">
-      <div className="p-5 border-b border-[#e5e5e7] flex items-center justify-between">
+    <div className="w-80 bg-white border-l border-[#e4e8f0] overflow-y-auto flex-shrink-0">
+      <div className="p-5 border-b border-[#e4e8f0] flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: color + "15" }}>
             <Icon size={16} style={{ color }} />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] font-medium text-[#86868b] uppercase tracking-wide">{node.type}</div>
-            <div className="text-sm font-semibold text-[#1d1d1f] leading-tight">{node.label}</div>
+            <div className="text-[10px] font-medium text-[#667085] uppercase tracking-wide">{node.type}</div>
+            <div className="text-sm font-semibold text-[#03123e] leading-tight">{node.label}</div>
           </div>
         </div>
-        <button onClick={onClose} className="text-[#86868b] hover:text-[#1d1d1f] p-1 rounded-lg hover:bg-[#f5f5f7] transition-colors flex-shrink-0">
+        <button onClick={onClose} className="text-[#667085] hover:text-[#03123e] p-1 rounded-lg hover:bg-[#f5f7fc] transition-colors flex-shrink-0">
           <X size={16} />
         </button>
       </div>
@@ -425,26 +425,26 @@ function DetailSidebar({ node, edges, allNodes, onSelectNode, onClose }: {
       <div className="p-5 space-y-4">
         {node.status && (
           <div>
-            <div className="text-[10px] font-medium text-[#86868b] uppercase tracking-wide mb-1">Status</div>
+            <div className="text-[10px] font-medium text-[#667085] uppercase tracking-wide mb-1">Status</div>
             <StatusBadge status={node.status} />
           </div>
         )}
         {node.date && (
           <div>
-            <div className="text-[10px] font-medium text-[#86868b] uppercase tracking-wide mb-1">Date</div>
-            <div className="text-sm text-[#1d1d1f]">{formatDate(node.date)}</div>
+            <div className="text-[10px] font-medium text-[#667085] uppercase tracking-wide mb-1">Date</div>
+            <div className="text-sm text-[#03123e]">{formatDate(node.date)}</div>
           </div>
         )}
         {node.role && (
           <div>
-            <div className="text-[10px] font-medium text-[#86868b] uppercase tracking-wide mb-1">Role</div>
-            <div className="text-sm text-[#1d1d1f] capitalize">{node.role}</div>
+            <div className="text-[10px] font-medium text-[#667085] uppercase tracking-wide mb-1">Role</div>
+            <div className="text-sm text-[#03123e] capitalize">{node.role}</div>
           </div>
         )}
 
         {link && (
           <Link href={link}>
-            <div className="flex items-center gap-2 text-sm text-[#0071e3] font-medium hover:underline cursor-pointer py-1">
+            <div className="flex items-center gap-2 text-sm text-[#1457e6] font-medium hover:underline cursor-pointer py-1">
               <ExternalLink size={14} />
               Open {node.type} page
             </div>
@@ -452,7 +452,7 @@ function DetailSidebar({ node, edges, allNodes, onSelectNode, onClose }: {
         )}
 
         <div>
-          <div className="text-[10px] font-medium text-[#86868b] uppercase tracking-wide mb-2">
+          <div className="text-[10px] font-medium text-[#667085] uppercase tracking-wide mb-2">
             Connected ({edges.length})
           </div>
           <div className="space-y-1">
@@ -462,19 +462,19 @@ function DetailSidebar({ node, edges, allNodes, onSelectNode, onClose }: {
                 <button
                   key={i}
                   onClick={() => onSelectNode(edge.otherNode)}
-                  className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#f5f5f7] text-left transition-colors"
+                  className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#f5f7fc] text-left transition-colors"
                 >
                   <EIcon size={14} style={{ color: NODE_COLORS[edge.otherNode.type] }} className="flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <div className="text-xs text-[#1d1d1f] truncate">{edge.otherNode.label}</div>
-                    <div className="text-[10px] text-[#86868b]">{edge.relationship}</div>
+                    <div className="text-xs text-[#03123e] truncate">{edge.otherNode.label}</div>
+                    <div className="text-[10px] text-[#667085]">{edge.relationship}</div>
                   </div>
                   {edge.otherNode.status && <StatusBadge status={edge.otherNode.status} />}
                 </button>
               );
             })}
             {edges.length === 0 && (
-              <div className="text-xs text-[#86868b] py-2">No connections</div>
+              <div className="text-xs text-[#667085] py-2">No connections</div>
             )}
           </div>
         </div>
@@ -570,7 +570,7 @@ function FocusedGraph({ data, matchIds, onNodeClick, selectedNodeId }: {
       .attr("r", (d) => d.isMatch ? 16 : 10)
       .attr("fill", (d) => NODE_COLORS[d.type])
       .attr("fill-opacity", (d) => d.isMatch ? 1 : 0.5)
-      .attr("stroke", (d) => d.id === selectedNodeId ? "#0071e3" : "#fff")
+      .attr("stroke", (d) => d.id === selectedNodeId ? "#1457e6" : "#fff")
       .attr("stroke-width", (d) => d.id === selectedNodeId ? 3 : 2);
 
     nodeGroup.append("text")
@@ -611,7 +611,7 @@ function FocusedGraph({ data, matchIds, onNodeClick, selectedNodeId }: {
       tooltip.append("rect")
         .attr("x", d.x - 60).attr("y", d.y - (d.isMatch ? 16 : 10) - 28)
         .attr("width", 120).attr("height", 20).attr("rx", 4)
-        .attr("fill", "#1d1d1f").attr("opacity", 0.9);
+        .attr("fill", "#03123e").attr("opacity", 0.9);
       tooltip.append("text")
         .attr("x", d.x).attr("y", d.y - (d.isMatch ? 16 : 10) - 14)
         .attr("text-anchor", "middle").attr("fill", "#fff").attr("font-size", "9px")
@@ -769,16 +769,16 @@ export default function Intelligence() {
   const matchIds = new Set(searchResult?.matches?.map((m) => m.id) || []);
 
   return (
-    <div className="flex h-screen bg-[#f5f5f7]">
+    <div className="flex h-screen bg-[#f5f7fc]">
       <SecretarySidebar />
       <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 overflow-hidden flex flex-col">
-        <div className="px-8 py-5 border-b border-[#e5e5e7] bg-white">
+        <div className="px-8 py-5 border-b border-[#e4e8f0] bg-white">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#0071e3]/10 flex items-center justify-center">
-                <Network size={18} className="text-[#0071e3]" />
+              <div className="w-8 h-8 rounded-lg bg-[#1457e6]/10 flex items-center justify-center">
+                <Network size={18} className="text-[#1457e6]" />
               </div>
-              <h1 className="text-xl font-semibold text-[#1d1d1f]">Board Intelligence</h1>
+              <h1 className="text-xl font-semibold text-[#03123e]">Board Intelligence</h1>
             </div>
             <div className="flex items-center gap-3">
               {(isSearchActive || showFullGraph) && (
@@ -791,7 +791,7 @@ export default function Intelligence() {
                     setShowFullGraph(false);
                     setFullGraphData(null);
                   }}
-                  className="text-xs text-[#0071e3] font-medium hover:underline"
+                  className="text-xs text-[#1457e6] font-medium hover:underline"
                 >
                   ← Back to Dashboard
                 </button>
@@ -803,7 +803,7 @@ export default function Intelligence() {
                   setSelectedNode(null);
                   if (activeSearch) doSearch(activeSearch);
                 }}
-                className="text-sm border border-[#d2d2d7] rounded-lg px-3 py-2 bg-white text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+                className="text-sm border border-[#d2d2d7] rounded-lg px-3 py-2 bg-white text-[#03123e] focus:outline-none focus:ring-2 focus:ring-[#1457e6]"
               >
                 <option value="">All Boards</option>
                 {boards.map((b) => (
@@ -814,25 +814,25 @@ export default function Intelligence() {
           </div>
 
           <div className="relative mb-3">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868b]" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#667085]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") doSearch(searchQuery); }}
               placeholder="Search board activity... (votes, meetings, documents, people, projects)"
-              className="w-full pl-10 pr-10 py-2.5 text-sm border border-[#d2d2d7] rounded-xl bg-white text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#0071e3] focus:border-transparent placeholder:text-[#86868b]"
+              className="w-full pl-10 pr-10 py-2.5 text-sm border border-[#d2d2d7] rounded-xl bg-white text-[#03123e] focus:outline-none focus:ring-2 focus:ring-[#1457e6] focus:border-transparent placeholder:text-[#667085]"
             />
             {searchQuery && (
               <button
                 onClick={() => { setSearchQuery(""); setActiveSearch(""); setSearchResult(null); }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#86868b] hover:text-[#1d1d1f]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#667085] hover:text-[#03123e]"
               >
                 <X size={14} />
               </button>
             )}
             {searchLoading && (
-              <Loader2 size={14} className="absolute right-10 top-1/2 -translate-y-1/2 animate-spin text-[#0071e3]" />
+              <Loader2 size={14} className="absolute right-10 top-1/2 -translate-y-1/2 animate-spin text-[#1457e6]" />
             )}
           </div>
 
@@ -842,7 +842,7 @@ export default function Intelligence() {
         <div className="flex-1 flex overflow-hidden">
           {loading && !isSearchActive && !showFullGraph ? (
             <div className="flex-1 flex items-center justify-center">
-              <div className="flex items-center gap-3 text-[#86868b]">
+              <div className="flex items-center gap-3 text-[#667085]">
                 <Loader2 size={20} className="animate-spin" />
                 <span className="text-sm">Loading dashboard…</span>
               </div>
@@ -894,8 +894,8 @@ export default function Intelligence() {
               </div>
 
               <div>
-                <h2 className="text-sm font-semibold text-[#1d1d1f] mb-3 flex items-center gap-2">
-                  <BarChart3 size={14} className="text-[#0071e3]" />
+                <h2 className="text-sm font-semibold text-[#03123e] mb-3 flex items-center gap-2">
+                  <BarChart3 size={14} className="text-[#1457e6]" />
                   Project Tracker
                 </h2>
                 <div className="grid grid-cols-1 gap-4">
@@ -910,7 +910,7 @@ export default function Intelligence() {
               <div className="flex justify-center pb-4">
                 <button
                   onClick={handleShowFullGraph}
-                  className="text-xs text-[#86868b] hover:text-[#0071e3] flex items-center gap-1.5 py-2 px-4 rounded-full border border-[#e5e5e7] hover:border-[#0071e3] transition-all"
+                  className="text-xs text-[#667085] hover:text-[#1457e6] flex items-center gap-1.5 py-2 px-4 rounded-full border border-[#e4e8f0] hover:border-[#1457e6] transition-all"
                 >
                   <Network size={12} />
                   Show Full Graph
@@ -920,19 +920,19 @@ export default function Intelligence() {
           ) : (
             <div className="flex-1 flex flex-col overflow-hidden">
               {searchResult && (
-                <div className="px-6 py-2 text-xs text-[#86868b] bg-[#f5f5f7] border-b border-[#e5e5e7]">
+                <div className="px-6 py-2 text-xs text-[#667085] bg-[#f5f7fc] border-b border-[#e4e8f0]">
                   {searchResult.summary} · {searchResult.nodes.length} nodes · {searchResult.edges.length} connections
                 </div>
               )}
               {showFullGraph && fullGraphData && (
-                <div className="px-6 py-2 text-xs text-[#86868b] bg-[#f5f5f7] border-b border-[#e5e5e7]">
+                <div className="px-6 py-2 text-xs text-[#667085] bg-[#f5f7fc] border-b border-[#e4e8f0]">
                   Full graph · {fullGraphData.nodes.length} nodes · {fullGraphData.edges.length} connections
                 </div>
               )}
 
               <div className="flex flex-1 overflow-hidden">
                 {searchResult && searchResult.matches.length > 0 && (
-                  <div className="w-[35%] min-w-[280px] max-w-[420px] border-r border-[#e5e5e7] bg-white flex-shrink-0 overflow-hidden max-lg:hidden">
+                  <div className="w-[35%] min-w-[280px] max-w-[420px] border-r border-[#e4e8f0] bg-white flex-shrink-0 overflow-hidden max-lg:hidden">
                     <ResultsPanel
                       matches={searchResult.matches}
                       onSelect={handleNodeClick}
@@ -950,10 +950,10 @@ export default function Intelligence() {
                   />
                 ) : searchLoading ? (
                   <div className="flex-1 flex items-center justify-center">
-                    <Loader2 size={20} className="animate-spin text-[#0071e3]" />
+                    <Loader2 size={20} className="animate-spin text-[#1457e6]" />
                   </div>
                 ) : (
-                  <div className="flex-1 flex items-center justify-center text-sm text-[#86868b]">
+                  <div className="flex-1 flex items-center justify-center text-sm text-[#667085]">
                     Enter a search term to explore the graph
                   </div>
                 )}
@@ -970,7 +970,7 @@ export default function Intelligence() {
               </div>
 
               {searchResult && searchResult.matches.length > 0 && (
-                <div className="lg:hidden border-t border-[#e5e5e7] bg-white max-h-[40%] overflow-hidden">
+                <div className="lg:hidden border-t border-[#e4e8f0] bg-white max-h-[40%] overflow-hidden">
                   <ResultsPanel
                     matches={searchResult.matches}
                     onSelect={handleNodeClick}
@@ -982,7 +982,7 @@ export default function Intelligence() {
           )}
         </div>
 
-        <div className="px-8 py-2.5 border-t border-[#e5e5e7] bg-white flex items-center gap-6 text-xs text-[#86868b]">
+        <div className="px-8 py-2.5 border-t border-[#e4e8f0] bg-white flex items-center gap-6 text-xs text-[#667085]">
           {Object.entries(NODE_COLORS).map(([type, color]) => (
             <div key={type} className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />

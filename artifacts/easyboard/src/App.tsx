@@ -54,8 +54,8 @@ const queryClient = new QueryClient({
 
 function AuthLoading() {
   return (
-    <div className="min-h-screen bg-[#f5f5f7] flex items-center justify-center">
-      <div className="text-[#86868b] text-sm">Loading...</div>
+    <div className="min-h-screen bg-[#f5f7fc] flex items-center justify-center">
+      <div className="text-[#667085] text-sm">Loading...</div>
     </div>
   );
 }

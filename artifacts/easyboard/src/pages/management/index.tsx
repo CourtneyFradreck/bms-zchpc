@@ -8,9 +8,9 @@ import { QueryState } from '@/components/QueryState';
 import { CheckSquare, AlertTriangle, ArrowRight, Clock, FileText } from 'lucide-react';
 
 const STATUS_COLORS: Record<string, { color: string; label: string }> = {
-  todo: { color: '#86868b', label: 'To Do' },
-  in_progress: { color: '#ff9500', label: 'In Progress' },
-  evidence_submitted: { color: '#0071e3', label: 'Evidence Submitted' },
+  todo: { color: '#667085', label: 'To Do' },
+  in_progress: { color: '#f78326', label: 'In Progress' },
+  evidence_submitted: { color: '#1457e6', label: 'Evidence Submitted' },
   pending_review: { color: '#5856d6', label: 'Pending Review' },
   done: { color: '#34c759', label: 'Done' },
   overdue: { color: '#ff3b30', label: 'Overdue' },
@@ -29,12 +29,12 @@ export default function ManagementDashboard() {
   const recentMinutes = ((minutesList as any[]) || []).filter((m: any) => m.status !== 'draft').slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-[#f5f5f7]">
+    <div className="min-h-screen bg-[#f5f7fc]">
       <TopNav showBoardSelector={false} />
       <main className="pt-20 px-8 pb-8 max-w-4xl mx-auto space-y-8">
         <div>
-          <h1 className="text-2xl font-semibold text-[#1d1d1f]">My Dashboard</h1>
-          <p className="text-sm text-[#86868b] mt-1">Your tasks and board action items.</p>
+          <h1 className="text-2xl font-semibold text-[#03123e]">My Dashboard</h1>
+          <p className="text-sm text-[#667085] mt-1">Your tasks and board action items.</p>
         </div>
 
         <AiBanner />
@@ -43,7 +43,7 @@ export default function ManagementDashboard() {
           <QueryState isError onRetry={() => { refetchSummary(); refetchTasks(); }} label="your dashboard" />
         ) : (
           <div className="grid grid-cols-3 gap-4">
-            <StatCard label="Open Tasks" value={taskList.length} color="#0071e3" testId="stat-open-tasks" />
+            <StatCard label="Open Tasks" value={taskList.length} color="#1457e6" testId="stat-open-tasks" />
             <StatCard label="Overdue" value={overdueTasks.length} color="#ff3b30" testId="stat-overdue" />
             <StatCard label="Completed" value={(tasks as any[])?.filter((t: any) => t.status === 'done').length || 0} color="#34c759" testId="stat-completed" />
           </div>
@@ -52,49 +52,49 @@ export default function ManagementDashboard() {
         {/* My Tasks */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-semibold text-[#1d1d1f]">My Tasks</h2>
-            <button onClick={() => setLocation('/management/tasks')} className="text-sm text-[#0071e3] hover:underline">
+            <h2 className="font-semibold text-[#03123e]">My Tasks</h2>
+            <button onClick={() => setLocation('/management/tasks')} className="text-sm text-[#1457e6] hover:underline">
               View all
             </button>
           </div>
 
           {taskList.length === 0 && (
-            <div className="text-center py-12 bg-white rounded-2xl border border-[#e5e5e7]">
+            <div className="text-center py-12 bg-white rounded-2xl border border-[#e4e8f0]">
               <CheckSquare size={36} className="text-[#34c759] mx-auto mb-3" />
-              <div className="text-[#1d1d1f] font-medium">All tasks complete</div>
-              <div className="text-[#86868b] text-sm mt-1">No pending action items.</div>
+              <div className="text-[#03123e] font-medium">All tasks complete</div>
+              <div className="text-[#667085] text-sm mt-1">No pending action items.</div>
             </div>
           )}
 
           <div className="space-y-3">
             {taskList.slice(0, 5).map((task: any) => {
-              const statusInfo = STATUS_COLORS[task.status] || { color: '#86868b', label: task.status };
+              const statusInfo = STATUS_COLORS[task.status] || { color: '#667085', label: task.status };
               const isOverdue = task.dueDate && new Date(task.dueDate) < new Date();
               return (
                 <button
                   key={task.id}
                   onClick={() => setLocation(`/management/task/${task.id}`)}
-                  className={`w-full bg-white rounded-2xl border p-5 text-left hover:shadow-sm transition-all flex items-center gap-4 ${isOverdue ? 'border-[#ff3b30]/30' : 'border-[#e5e5e7]'}`}
+                  className={`w-full bg-white rounded-2xl border p-5 text-left hover:shadow-sm transition-all flex items-center gap-4 ${isOverdue ? 'border-[#ff3b30]/30' : 'border-[#e4e8f0]'}`}
                   style={isOverdue ? { borderLeftWidth: 4, borderLeftColor: '#ff3b30' } : {}}
                   data-testid={`task-card-${task.id}`}
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
-                      {task.taskNumber && <span className="text-xs font-mono text-[#86868b]">{task.taskNumber}</span>}
+                      {task.taskNumber && <span className="text-xs font-mono text-[#667085]">{task.taskNumber}</span>}
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{
                         backgroundColor: statusInfo.color + '20', color: statusInfo.color
                       }}>{statusInfo.label}</span>
                       {isOverdue && <AlertTriangle size={12} className="text-[#ff3b30]" />}
                     </div>
-                    <div className="font-medium text-[#1d1d1f] truncate">{task.title}</div>
-                    {task.sourceMeetingTitle && <div className="text-xs text-[#86868b] mt-0.5">From: {task.sourceMeetingTitle}</div>}
+                    <div className="font-medium text-[#03123e] truncate">{task.title}</div>
+                    {task.sourceMeetingTitle && <div className="text-xs text-[#667085] mt-0.5">From: {task.sourceMeetingTitle}</div>}
                     {task.dueDate && (
-                      <div className={`text-xs mt-1 flex items-center gap-1 ${isOverdue ? 'text-[#ff3b30] font-medium' : 'text-[#86868b]'}`}>
+                      <div className={`text-xs mt-1 flex items-center gap-1 ${isOverdue ? 'text-[#ff3b30] font-medium' : 'text-[#667085]'}`}>
                         <Clock size={11} /> Due {new Date(task.dueDate).toLocaleDateString()}
                       </div>
                     )}
                   </div>
-                  <ArrowRight size={14} className="text-[#86868b] flex-shrink-0" />
+                  <ArrowRight size={14} className="text-[#667085] flex-shrink-0" />
                 </button>
               );
             })}
@@ -104,30 +104,30 @@ export default function ManagementDashboard() {
         {/* Board Minutes */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-semibold text-[#1d1d1f]">Board Minutes</h2>
-            <button onClick={() => setLocation('/management/minutes')} className="text-sm text-[#0071e3] hover:underline">
+            <h2 className="font-semibold text-[#03123e]">Board Minutes</h2>
+            <button onClick={() => setLocation('/management/minutes')} className="text-sm text-[#1457e6] hover:underline">
               View all
             </button>
           </div>
 
           {recentMinutes.length === 0 && (
-            <div className="text-center py-10 bg-white rounded-2xl border border-[#e5e5e7]">
-              <FileText size={32} className="text-[#86868b] mx-auto mb-3" />
-              <div className="text-[#1d1d1f] font-medium text-sm">No published minutes yet</div>
+            <div className="text-center py-10 bg-white rounded-2xl border border-[#e4e8f0]">
+              <FileText size={32} className="text-[#667085] mx-auto mb-3" />
+              <div className="text-[#03123e] font-medium text-sm">No published minutes yet</div>
             </div>
           )}
 
           <div className="space-y-3">
             {recentMinutes.map((m: any) => (
               <button key={m.id} onClick={() => setLocation(`/board/minutes/${m.id}`)}
-                className="w-full bg-white rounded-2xl border border-[#e5e5e7] p-4 text-left hover:border-[#0071e3]/30 hover:shadow-sm transition-all flex items-center gap-3"
+                className="w-full bg-white rounded-2xl border border-[#e4e8f0] p-4 text-left hover:border-[#1457e6]/30 hover:shadow-sm transition-all flex items-center gap-3"
                 data-testid={`minutes-${m.id}`}>
-                <FileText size={16} className="text-[#86868b] flex-shrink-0" />
+                <FileText size={16} className="text-[#667085] flex-shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <div className="font-medium text-[#1d1d1f] text-sm truncate">{m.meetingTitle || 'Board Minutes'}</div>
-                  {m.meetingDate && <div className="text-xs text-[#86868b] mt-0.5">{new Date(m.meetingDate).toLocaleDateString()}</div>}
+                  <div className="font-medium text-[#03123e] text-sm truncate">{m.meetingTitle || 'Board Minutes'}</div>
+                  {m.meetingDate && <div className="text-xs text-[#667085] mt-0.5">{new Date(m.meetingDate).toLocaleDateString()}</div>}
                 </div>
-                <ArrowRight size={14} className="text-[#86868b] flex-shrink-0" />
+                <ArrowRight size={14} className="text-[#667085] flex-shrink-0" />
               </button>
             ))}
           </div>

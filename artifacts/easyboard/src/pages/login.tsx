@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { BrandLogo } from "@/components/BrandLogo";
+import { brand } from "@/lib/brand";
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -61,7 +63,7 @@ function ForgotPasswordDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button type="button" className="text-sm text-[#0071e3] hover:underline" data-testid="button-forgot-password">
+        <button type="button" className="text-sm text-[#1457e6] hover:underline" data-testid="button-forgot-password">
           Forgot password?
         </button>
       </DialogTrigger>
@@ -78,7 +80,7 @@ function ForgotPasswordDialog() {
           <Input
             id="forgot-email"
             type="email"
-            placeholder="name@example.com"
+            placeholder="name@zchpc.ac.zw"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             data-testid="input-forgot-email"
@@ -141,16 +143,14 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#f5f5f7] p-4">
+    <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#f5f7fc] p-4 border-t-4 border-[#f78326]">
       <Card className="w-full max-w-md border-0 shadow-lg rounded-[16px] overflow-hidden bg-white">
         <CardHeader className="text-center pb-8 pt-10">
-          <div className="mx-auto w-12 h-12 bg-[#0071e3] text-white rounded-xl flex items-center justify-center text-xl font-bold mb-6">
-            ✦
-          </div>
-          <CardTitle className="text-2xl font-semibold text-[#1d1d1f]">Sign in to LQGovernance</CardTitle>
-          <CardDescription className="text-[#86868b] mt-2">Board governance, human-in-the-loop</CardDescription>
+          <BrandLogo className="mx-auto w-48 h-32 mb-4" />
+          <CardTitle className="text-2xl font-semibold text-[#03123e]">Sign in to ZCHPC</CardTitle>
+          <CardDescription className="text-[#667085] mt-2">{brand.fullName}<br /><span className="font-medium text-[#1457e6]">Board Management Portal</span></CardDescription>
         </CardHeader>
-        <CardContent className="px-10">
+        <CardContent className="px-6 sm:px-10">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
@@ -158,9 +158,9 @@ export default function Login() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#1d1d1f] font-medium">Email</FormLabel>
+                    <FormLabel className="text-[#03123e] font-medium">Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@meridian-energy.com" {...field} className="h-12 rounded-xl bg-[#f5f5f7] border-0 focus-visible:ring-[#0071e3]" data-testid="input-email" />
+                      <Input placeholder="name@zchpc.ac.zw" {...field} className="h-12 rounded-xl bg-[#f5f7fc] border-0 focus-visible:ring-[#1457e6]" data-testid="input-email" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -171,15 +171,15 @@ export default function Login() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#1d1d1f] font-medium">Password</FormLabel>
+                    <FormLabel className="text-[#03123e] font-medium">Password</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} className="h-12 rounded-xl bg-[#f5f5f7] border-0 focus-visible:ring-[#0071e3]" data-testid="input-password" />
+                      <Input type="password" placeholder="••••••••" {...field} className="h-12 rounded-xl bg-[#f5f7fc] border-0 focus-visible:ring-[#1457e6]" data-testid="input-password" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full h-12 rounded-xl bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-base mt-4" disabled={loginMutation.isPending} data-testid="button-submit">
+              <Button type="submit" className="w-full h-12 rounded-xl bg-[#1457e6] hover:bg-[#1046b8] text-white font-medium text-base mt-4" disabled={loginMutation.isPending} data-testid="button-submit">
                 {loginMutation.isPending ? "Signing in..." : "Sign In"}
               </Button>
             </form>
@@ -189,6 +189,7 @@ export default function Login() {
           <ForgotPasswordDialog />
         </CardFooter>
       </Card>
+      <a href={brand.website} target="_blank" rel="noreferrer" className="text-xs text-[#667085] hover:text-[#1457e6] mt-6">{brand.tagline}</a>
     </div>
   );
 }

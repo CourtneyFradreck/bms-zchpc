@@ -156,7 +156,7 @@ export function DocumentUploadPanel() {
     <div className="space-y-6">
       <div
         className={`border-2 border-dashed rounded-2xl p-12 text-center transition-colors ${
-          isDragging ? "border-[#0071e3] bg-[#0071e3]/5" : "border-[#e8e8ed] bg-white hover:border-[#0071e3]/50"
+          isDragging ? "border-[#1457e6] bg-[#1457e6]/5" : "border-[#e4e8f0] bg-white hover:border-[#1457e6]/50"
         }`}
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
@@ -169,8 +169,8 @@ export function DocumentUploadPanel() {
       >
         {isUploading ? (
           <div className="flex flex-col items-center justify-center space-y-4 py-4">
-            <Loader2 className="w-10 h-10 text-[#0071e3] animate-spin" />
-            <p className="text-sm font-medium text-[#1d1d1f]">Uploading...</p>
+            <Loader2 className="w-10 h-10 text-[#1457e6] animate-spin" />
+            <p className="text-sm font-medium text-[#03123e]">Uploading...</p>
           </div>
         ) : result ? (
           <div className="flex flex-col items-center justify-center space-y-4">
@@ -178,12 +178,12 @@ export function DocumentUploadPanel() {
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div>
-              <p className="text-lg font-medium text-[#1d1d1f]">
+              <p className="text-lg font-medium text-[#03123e]">
                 {result.document?.title || 'File'} uploaded
               </p>
               {classifying && (
-                <p className="text-sm text-[#86868b] mt-1 flex items-center justify-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#0071e3] animate-pulse" />
+                <p className="text-sm text-[#667085] mt-1 flex items-center justify-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#1457e6] animate-pulse" />
                   Claude is analyzing the document...
                 </p>
               )}
@@ -194,15 +194,15 @@ export function DocumentUploadPanel() {
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center space-y-4">
-            <div className="w-16 h-16 bg-[#f5f5f7] rounded-full flex items-center justify-center text-[#0071e3]">
+            <div className="w-16 h-16 bg-[#f5f7fc] rounded-full flex items-center justify-center text-[#1457e6]">
               <UploadCloud className="w-8 h-8" />
             </div>
             <div>
-              <p className="text-lg font-medium text-[#1d1d1f]">Drag & drop document here</p>
-              <p className="text-sm text-[#86868b] mt-1">PDF, DOCX, or TXT up to 10MB</p>
+              <p className="text-lg font-medium text-[#03123e]">Drag & drop document here</p>
+              <p className="text-sm text-[#667085] mt-1">PDF, DOCX, or TXT up to 10MB</p>
             </div>
             <label className="cursor-pointer">
-              <span className="bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] px-6 py-2.5 rounded-full font-medium transition-colors inline-block">
+              <span className="bg-[#f5f7fc] text-[#03123e] hover:bg-[#e4e8f0] px-6 py-2.5 rounded-full font-medium transition-colors inline-block">
                 Browse Files
               </span>
               <input ref={fileInputRef} type="file" className="hidden" onChange={onFileChange} accept=".pdf,.docx,.txt" data-testid="input-file-upload" />
@@ -252,19 +252,19 @@ export function DocumentUploadPanel() {
       </div>
 
       {classification && (
-        <div className="bg-white rounded-2xl border border-[#e8e8ed] p-6 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
+        <div className="bg-white rounded-2xl border border-[#e4e8f0] p-6 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-[#f5f5f7] rounded-lg text-[#0071e3]">
+              <div className="p-2.5 bg-[#f5f7fc] rounded-lg text-[#1457e6]">
                 <FileType className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-semibold text-[#1d1d1f]">Classification Results</h3>
+                <h3 className="font-semibold text-[#03123e]">Classification Results</h3>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#f5f7fc] text-[#03123e]">
                     {classification.document_type || 'Unknown'}
                   </span>
-                  <span className="text-sm text-[#86868b]">
+                  <span className="text-sm text-[#667085]">
                     {Math.round((classification.confidence || 0) * 100)}% confidence
                   </span>
                 </div>
@@ -272,23 +272,23 @@ export function DocumentUploadPanel() {
             </div>
           </div>
 
-          <div className="bg-[#f5f5f7] rounded-xl p-4 text-sm text-[#1d1d1f]">
-            <h4 className="font-medium mb-2 text-[#86868b] uppercase tracking-wider text-xs">Summary</h4>
+          <div className="bg-[#f5f7fc] rounded-xl p-4 text-sm text-[#03123e]">
+            <h4 className="font-medium mb-2 text-[#667085] uppercase tracking-wider text-xs">Summary</h4>
             <p>{classification.extracted_data?.summary || 'No summary available.'}</p>
           </div>
 
           {classification.proposed_actions && classification.proposed_actions.length > 0 && (
-            <div className="space-y-4 pt-4 border-t border-[#e8e8ed]">
-              <h4 className="font-medium text-[#1d1d1f]">
+            <div className="space-y-4 pt-4 border-t border-[#e4e8f0]">
+              <h4 className="font-medium text-[#03123e]">
                 {classification.proposed_actions.length} Proposed Action{classification.proposed_actions.length !== 1 ? 's' : ''} — check Pending AI Actions to review
               </h4>
-              <p className="text-sm text-[#86868b]">Go to Pending AI Actions in the sidebar to approve or reject them.</p>
+              <p className="text-sm text-[#667085]">Go to Pending AI Actions in the sidebar to approve or reject them.</p>
             </div>
           )}
 
           {(!classification.proposed_actions || classification.proposed_actions.length === 0) && (
-            <div className="pt-4 border-t border-[#e8e8ed]">
-              <p className="text-sm text-[#86868b]">No actions proposed. Document stored for reference.</p>
+            <div className="pt-4 border-t border-[#e4e8f0]">
+              <p className="text-sm text-[#667085]">No actions proposed. Document stored for reference.</p>
             </div>
           )}
         </div>

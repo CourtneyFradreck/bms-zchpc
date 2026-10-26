@@ -10,9 +10,9 @@ import { useToast } from '@/hooks/use-toast';
 import { FileText, ChevronRight, Plus } from 'lucide-react';
 
 const STATUS_COLORS: Record<string, { label: string; color: string }> = {
-  draft:   { label: 'Draft',      color: '#86868b' },
-  review:  { label: 'In Review',  color: '#ff9500' },
-  signing: { label: 'Signing',    color: '#0071e3' },
+  draft:   { label: 'Draft',      color: '#667085' },
+  review:  { label: 'In Review',  color: '#f78326' },
+  signing: { label: 'Signing',    color: '#1457e6' },
   signed:  { label: 'Signed',     color: '#34c759' },
 };
 
@@ -61,30 +61,30 @@ export default function SecretaryMinutesList() {
   };
 
   return (
-    <div className="flex h-screen bg-[#f5f5f7]">
+    <div className="flex h-screen bg-[#f5f7fc]">
       <SecretarySidebar />
       <main className="flex-1 lg:ml-64 pt-14 lg:pt-0 overflow-y-auto">
         <div className="max-w-4xl mx-auto p-8 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-semibold text-[#1d1d1f]">Minutes</h1>
-              <p className="text-sm text-[#86868b] mt-1">All board meeting minutes including drafts</p>
+              <h1 className="text-2xl font-semibold text-[#03123e]">Minutes</h1>
+              <p className="text-sm text-[#667085] mt-1">All board meeting minutes including drafts</p>
             </div>
             <button onClick={() => setShowCreate(!showCreate)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-[#0071e3] text-white rounded-xl text-sm font-medium hover:bg-[#0077ed] transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 bg-[#1457e6] text-white rounded-xl text-sm font-medium hover:bg-[#1046b8] transition-colors"
               data-testid="button-create-minutes">
               <Plus size={16} /> Create Minutes
             </button>
           </div>
 
           {showCreate && (
-            <div className="bg-white rounded-2xl border border-[#e5e5e7] p-6 space-y-4">
-              <h2 className="font-semibold text-[#1d1d1f]">New Minutes</h2>
+            <div className="bg-white rounded-2xl border border-[#e4e8f0] p-6 space-y-4">
+              <h2 className="font-semibold text-[#03123e]">New Minutes</h2>
 
               <div>
-                <label className="text-xs font-medium text-[#1d1d1f] mb-1.5 block">Meeting</label>
+                <label className="text-xs font-medium text-[#03123e] mb-1.5 block">Meeting</label>
                 <select value={form.meetingId} onChange={(e) => setForm({ ...form, meetingId: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-[#f5f5f7] rounded-xl text-sm border-0 focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30"
+                  className="w-full px-3 py-2.5 bg-[#f5f7fc] rounded-xl text-sm border-0 focus:outline-none focus:ring-2 focus:ring-[#1457e6]/30"
                   data-testid="select-minutes-meeting">
                   <option value="">Select a meeting...</option>
                   {(meetings as any[] || []).map((m: any) => (
@@ -96,22 +96,22 @@ export default function SecretaryMinutesList() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#1d1d1f] mb-1.5 block">Initial Content (optional)</label>
+                <label className="text-xs font-medium text-[#03123e] mb-1.5 block">Initial Content (optional)</label>
                 <textarea value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })}
                   placeholder="Leave blank to use default template. You can edit in the minutes editor after creating."
                   rows={4}
-                  className="w-full px-3 py-2.5 bg-[#f5f5f7] rounded-xl text-sm border-0 focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 resize-none"
+                  className="w-full px-3 py-2.5 bg-[#f5f7fc] rounded-xl text-sm border-0 focus:outline-none focus:ring-2 focus:ring-[#1457e6]/30 resize-none"
                   data-testid="textarea-minutes-content" />
               </div>
 
               <div className="flex gap-3 pt-2">
                 <button onClick={handleCreate} disabled={creating || !form.meetingId}
-                  className="px-5 py-2.5 bg-[#0071e3] text-white rounded-xl text-sm font-medium hover:bg-[#0077ed] transition-colors disabled:opacity-50"
+                  className="px-5 py-2.5 bg-[#1457e6] text-white rounded-xl text-sm font-medium hover:bg-[#1046b8] transition-colors disabled:opacity-50"
                   data-testid="button-submit-minutes">
                   {creating ? 'Creating...' : 'Create & Open Editor'}
                 </button>
                 <button onClick={() => setShowCreate(false)}
-                  className="px-5 py-2.5 bg-[#f5f5f7] text-[#1d1d1f] rounded-xl text-sm font-medium hover:bg-[#ebebed] transition-colors">
+                  className="px-5 py-2.5 bg-[#f5f7fc] text-[#03123e] rounded-xl text-sm font-medium hover:bg-[#eaf0fb] transition-colors">
                   Cancel
                 </button>
               </div>
@@ -122,38 +122,38 @@ export default function SecretaryMinutesList() {
 
           {!isLoading && !isError && (!minutesList || (minutesList as any[]).length === 0) && !showCreate && (
             <div className="text-center py-16">
-              <FileText size={40} className="text-[#86868b] mx-auto mb-4" />
-              <div className="text-[#1d1d1f] font-medium">No minutes yet</div>
-              <div className="text-[#86868b] text-sm mt-1">Create minutes manually or upload a draft minutes document.</div>
+              <FileText size={40} className="text-[#667085] mx-auto mb-4" />
+              <div className="text-[#03123e] font-medium">No minutes yet</div>
+              <div className="text-[#667085] text-sm mt-1">Create minutes manually or upload a draft minutes document.</div>
             </div>
           )}
 
           <div className="space-y-3">
             {(minutesList as any[] || []).map((minutes: any) => {
-              const statusInfo = STATUS_COLORS[minutes.status] || { label: minutes.status, color: '#86868b' };
+              const statusInfo = STATUS_COLORS[minutes.status] || { label: minutes.status, color: '#667085' };
               return (
                 <button
                   key={minutes.id}
                   onClick={() => setLocation(`/secretary/minutes/${minutes.id}`)}
-                  className="w-full bg-white rounded-2xl border border-[#e5e5e7] p-5 hover:border-[#0071e3]/30 transition-colors text-left flex items-center gap-4"
+                  className="w-full bg-white rounded-2xl border border-[#e4e8f0] p-5 hover:border-[#1457e6]/30 transition-colors text-left flex items-center gap-4"
                   data-testid={`minutes-card-${minutes.id}`}
                 >
-                  <FileText size={20} className="text-[#86868b] flex-shrink-0" />
+                  <FileText size={20} className="text-[#667085] flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{
                         backgroundColor: statusInfo.color + '20', color: statusInfo.color
                       }}>{statusInfo.label}</span>
-                      {minutes.boardName && <span className="text-xs text-[#86868b]">{minutes.boardName}</span>}
+                      {minutes.boardName && <span className="text-xs text-[#667085]">{minutes.boardName}</span>}
                     </div>
-                    <div className="font-medium text-[#1d1d1f] truncate">{minutes.meetingTitle || 'Standalone Minutes'}</div>
+                    <div className="font-medium text-[#03123e] truncate">{minutes.meetingTitle || 'Standalone Minutes'}</div>
                     {minutes.meetingDate && (
-                      <div className="text-xs text-[#86868b] mt-0.5">
+                      <div className="text-xs text-[#667085] mt-0.5">
                         {new Date(minutes.meetingDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                       </div>
                     )}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-[#86868b] flex-shrink-0">
+                  <div className="flex items-center gap-3 text-xs text-[#667085] flex-shrink-0">
                     {minutes.signatureCount > 0 && <span>{minutes.signatureCount} signed</span>}
                     {minutes.commentCount > 0 && <span>{minutes.commentCount} comments</span>}
                     <ChevronRight size={16} />

@@ -31,12 +31,12 @@ export function QueryState({
         <div className="w-10 h-10 mx-auto mb-3 rounded-xl bg-[#ff3b30]/10 text-[#ff3b30] flex items-center justify-center">
           <AlertTriangle size={18} />
         </div>
-        <p className="text-sm text-[#1d1d1f] font-medium">Couldn't load {label}.</p>
-        <p className="text-xs text-[#86868b] mt-1">Check your connection and try again.</p>
+        <p className="text-sm text-[#03123e] font-medium">Couldn't load {label}.</p>
+        <p className="text-xs text-[#667085] mt-1">Check your connection and try again.</p>
         {onRetry && (
           <button
             onClick={onRetry}
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-[#0071e3] text-white text-sm font-medium rounded-xl hover:bg-[#0077ed] transition-colors"
+            className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-[#1457e6] text-white text-sm font-medium rounded-xl hover:bg-[#1046b8] transition-colors"
             data-testid="query-retry"
           >
             <Loader2 size={14} /> Retry
