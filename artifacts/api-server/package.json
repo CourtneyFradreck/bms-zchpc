@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
+    "dev": "node --input-type=module -e \"process.env.NODE_ENV='development'; import { spawnSync } from 'node:child_process'; for (const s of ['./build.mjs', './dist/index.mjs']) { const r = spawnSync(process.execPath, [s], { stdio: 'inherit' }); if (r.status) process.exit(r.status); }\"",
     "build": "node ./build.mjs",
     "start": "node ./dist/index.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",

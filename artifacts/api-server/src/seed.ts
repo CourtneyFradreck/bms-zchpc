@@ -26,6 +26,12 @@ import {
   approvalRuleRecusalsTable,
   approvalRuleWeightsTable,
   voteDocumentsTable,
+  workflowStagesTable,
+  approvalWorkflowsTable,
+  auditTrailTable,
+  accessEventsTable,
+  deletedRecordsTable,
+  legalHoldsTable,
 } from "@workspace/db";
 import { eq, inArray, sql } from "drizzle-orm";
 import { logger } from "./lib/logger";
@@ -66,6 +72,8 @@ const BOARDS = [
 ];
 
 export async function clearAll() {
+  await db.delete(workflowStagesTable);
+  await db.delete(approvalWorkflowsTable);
   await db.delete(minutesSignaturesTable);
   await db.delete(minutesSuggestionsTable);
   await db.delete(minutesTable);
@@ -86,6 +94,10 @@ export async function clearAll() {
   await db.delete(meetingsTable);
   await db.delete(documentsTable);
   await db.delete(accessControlTable);
+  await db.delete(accessEventsTable);
+  await db.delete(deletedRecordsTable);
+  await db.delete(legalHoldsTable);
+  await db.delete(auditTrailTable);
   await db.delete(boardMembershipsTable);
   await db.delete(boardsTable);
   await db.delete(peopleTable);
